@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad II · Comunicación de redes y direccionamiento IP</title>
+<style>
+:root{--v:#3e7262;--vo:#264c3e;--vc:#e5f0eb;--tinta:#1d2724;--gris:#5a6a65;--borde:#d3ded9;--fondo:#f4f7f5;--ambar:#c27a17;--ambarc:#fcf1de;--rojo:#b23a3a;--rojoc:#fbe9e9;--azul:#2d5d8c;--azulc:#e7eff8;--okc:#e3f4e8;--ok:#1d7a3d;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.6;font-size:16px}
+header.top{position:sticky;top:0;z-index:40;background:var(--vo);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;height:56px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header.top .t1{font-weight:700;font-size:1rem;line-height:1.2}
+header.top .t2{font-size:.8rem;opacity:.8}
+#menuBtn{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;font-size:1.1rem;cursor:pointer}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr)}
+nav.side{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:#fff;border-right:1px solid var(--borde);padding:14px 10px 40px}
+nav.side a{display:block;color:var(--tinta);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.92rem}
+nav.side a:hover{background:var(--vc)}
+nav.side a.act{background:var(--v);color:#fff}
+nav.side a.sub{padding-left:26px;font-size:.84rem;color:var(--gris)}
+nav.side a.sub.act{color:#fff}
+nav.side .grp{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--gris);text-transform:uppercase;margin:14px 10px 4px}
+main{padding:26px clamp(14px,4vw,48px) 90px;max-width:1120px;min-width:0}
+section.tema{margin-bottom:56px;scroll-margin-top:70px}
+section.tema>h2{font-size:1.7rem;margin:0 0 6px;color:var(--vo);border-bottom:3px solid var(--v);padding-bottom:8px}
+h3{font-size:1.3rem;margin:34px 0 8px;color:var(--vo);scroll-margin-top:70px}
+h4{font-size:1.06rem;margin:22px 0 6px}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-right:8px;text-transform:uppercase}
+.b-saber{background:var(--azulc);color:var(--azul)}
+.b-hacer{background:var(--ambarc);color:#875510}
+.b-eval{background:var(--okc);color:var(--ok)}
+.bloque{border-radius:14px;padding:4px 22px 18px;margin:22px 0;border:1px solid var(--borde);background:#fff}
+.bloque.saber{border-top:5px solid var(--azul)}
+.bloque.hacer{border-top:5px solid var(--ambar)}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;margin:16px 0}
+.card.sim{background:#fbfcfb;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mini{background:var(--vc);border-radius:10px;padding:12px 14px}
+.mini b{color:var(--vo)}
+.tw{overflow-x:auto;margin:10px 0}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+table.t th{background:var(--v);color:#fff;text-align:left;padding:7px 10px;font-weight:600}
+table.t td{border-bottom:1px solid var(--borde);padding:7px 10px;vertical-align:top}
+table.t tr:nth-child(even) td{background:#f8faf9}
+table.t code{white-space:nowrap}
+code,kbd{font-family:var(--mono);font-size:.88em;background:#eef2f0;padding:1px 5px;border-radius:4px}
+pre{font-family:var(--mono);font-size:.85rem;overflow-x:auto}
+pre.cli{background:#0f1a17;color:#cfeedd;padding:14px 16px;border-radius:10px;line-height:1.45}
+pre.cli .p{color:#8fd3ae}
+pre.cli .c{color:#f2c879}
+.nota{border-left:4px solid var(--v);background:var(--vc);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.nota.al{border-left-color:var(--ambar);background:var(--ambarc)}
+.nota.rj{border-left-color:var(--rojo);background:var(--rojoc)}
+.btn{font:inherit;font-size:.9rem;background:var(--v);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer;margin:3px 4px 3px 0}
+.btn:hover{background:var(--vo)}
+.btn.sec{background:#fff;color:var(--vo);border:1px solid var(--v)}
+.btn.sec:hover{background:var(--vc)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:.92rem;padding:6px 9px;border:1px solid #b9c8c2;border-radius:7px;background:#fff;color:var(--tinta);max-width:100%}
+textarea{font-family:var(--mono);width:100%;min-height:74px}
+input.mono{font-family:var(--mono)}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--rojo);font-weight:600}
+input.ok{border-color:var(--ok);background:var(--okc)}
+input.bad{border-color:var(--rojo);background:var(--rojoc)}
+.res{margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row label{font-size:.9rem}
+.form-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px;margin:10px 0}
+.form-g label{display:flex;flex-direction:column;font-size:.85rem;color:var(--gris);gap:3px}
+/* encabezados */
+.hdrw{overflow-x:auto}
+.hdr{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;min-width:640px;font-size:.78rem;margin:8px 0}
+.hdr>div{background:var(--vc);border-radius:4px;padding:9px 3px;text-align:center;line-height:1.2;border:1px solid #c9dcd3}
+.hdr>div small{display:block;opacity:.7;font-size:.7rem}
+.hdr .rm{background:#fbe3c2;border-color:#ecc58d}
+.hdr .nw{background:#d9e8f7;border-color:#a9c6e5}
+.hdr .rn{background:#dcefe3;border-color:#a8d2b8}
+.hdr .rul{background:transparent;border:0;padding:0;font-size:.68rem;color:var(--gris);text-align:left}
+.leyenda span{display:inline-block;padding:1px 8px;border-radius:4px;margin-right:6px;font-size:.8rem}
+/* svg sims */
+svg{max-width:100%;height:auto;display:block}
+.node rect,.node ellipse{fill:#fff;stroke:var(--v);stroke-width:2;transition:fill .3s}
+.node text{font-family:system-ui,Arial,sans-serif;font-size:13px;fill:var(--tinta);text-anchor:middle}
+.node text.s{font-size:11px;fill:var(--gris)}
+.node.hl rect,.node.hl ellipse{fill:#fde3b5;stroke:var(--ambar)}
+.node.rx rect,.node.rx ellipse{fill:#d3efe0}
+.node.drop rect,.node.drop ellipse{fill:#f6d5d5;stroke:var(--rojo)}
+.lnk{stroke:#9fb5ad;stroke-width:3}
+.lnk.act{stroke:var(--ambar);stroke-width:5;stroke-dasharray:10 6;animation:fl 0.8s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.stepbox{background:#fff;border:1px solid var(--borde);border-left:5px solid var(--ambar);border-radius:8px;padding:12px 14px;min-height:70px;margin:10px 0}
+.frame{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+.frame div{background:#f1f5f3;border-radius:6px;padding:6px 8px;font-size:.82rem}
+.frame div b{display:block;font-size:.7rem;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.frame div.chg{background:#fde3b5}
+.frame div.l2{border-left:4px solid var(--azul)}
+.frame div.l3{border-left:4px solid var(--v)}
+.arpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.arpt .tb{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:8px 10px;font-size:.8rem}
+.arpt .tb h5{margin:0 0 4px;font-size:.85rem;color:var(--vo)}
+.arpt .tb .e{font-family:var(--mono);font-size:.76rem}
+.arpt .tb .new{background:#fde3b5;border-radius:3px}
+/* boot */
+.comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.comps div{border:2px solid var(--borde);border-radius:10px;padding:10px;text-align:center;background:#fff;transition:all .3s;font-size:.85rem}
+.comps div b{display:block;font-size:1rem}
+.comps div.on{border-color:var(--ambar);background:#fde3b5;transform:translateY(-3px)}
+/* terminal */
+.term{background:#0c1512;border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:.84rem;color:#d8f3e4;height:430px;display:flex;flex-direction:column;cursor:text}
+.term #cli-out{flex:1;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.term .inl{display:flex;align-items:center;gap:0}
+.term #cli-prompt{color:#8fd3ae;white-space:pre}
+.term input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-family:var(--mono);font-size:.84rem;padding:2px 0}
+.term .err{color:#ff9a9a}
+.term .sys{color:#f2c879}
+.cli-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:14px}
+.tasks{list-style:none;padding:0;margin:0;font-size:.86rem}
+.tasks li{padding:6px 8px 6px 30px;position:relative;border-bottom:1px dashed var(--borde)}
+.tasks li:before{content:"";position:absolute;left:6px;top:9px;width:14px;height:14px;border:2px solid #9fb5ad;border-radius:4px}
+.tasks li.done{color:var(--ok)}
+.tasks li.done:before{background:var(--ok);border-color:var(--ok)}
+.tasks li.cnt:before{display:none}
+.tasks li.done:after{content:"✓";position:absolute;left:9px;top:5px;color:#fff;font-size:.75rem;font-weight:700}
+/* bits */
+.bits{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.bit{width:58px;border:2px solid var(--v);border-radius:8px;text-align:center;cursor:pointer;user-select:none;background:#fff;padding:4px 0}
+.bit .bv{font-family:var(--mono);font-size:1.4rem;font-weight:700}
+.bit .bp{font-size:.72rem;color:var(--gris)}
+.bit.on{background:var(--v);color:#fff}
+.bit.on .bp{color:#d6ece2}
+.binv{font-family:var(--mono);font-size:.95rem;letter-spacing:.04em;word-break:break-all}
+.binv .bn{color:var(--azul);font-weight:700}
+.binv .bh{color:var(--ambar);font-weight:700}
+/* quiz */
+.quiz .q{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 16px;margin:10px 0}
+.quiz .qt{margin:0 0 6px}
+.quiz label.opt{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer;font-size:.94rem}
+.quiz label.opt:hover{background:#f1f5f3}
+.quiz label.opt.c{background:var(--okc)}
+.quiz label.opt.w{background:var(--rojoc)}
+.quiz .exp{font-size:.88rem;background:#f4f7f5;border-radius:6px;padding:8px 10px;margin-top:6px}
+.score{font-size:1.1rem;font-weight:700;margin:10px 0}
+.diag{display:flex;flex-direction:column;gap:12px}
+.diag .it{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:10px 12px}
+.diag pre{background:#0f1a17;color:#cfeedd;padding:8px 10px;border-radius:6px;margin:0 0 8px}
+.hero{background:linear-gradient(135deg,var(--vo),var(--v));color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:20px}
+.hero h1{margin:0 0 6px;font-size:1.8rem;line-height:1.2}
+.hero p{margin:6px 0;opacity:.95}
+.horas{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.horas div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;font-size:.85rem}
+.horas b{font-size:1.4rem;display:block}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tcards a{display:block;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px;text-decoration:none;color:var(--tinta);transition:transform .15s}
+.tcards a:hover{transform:translateY(-3px);border-color:var(--v)}
+.tcards a b{color:var(--vo);display:block;margin-bottom:4px}
+.tcards a span{font-size:.85rem;color:var(--gris)}
+details{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:8px 12px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--vo)}
+ol.pasos li,ul.lst li{margin:4px 0}
+.checkl label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.93rem}
+ul.refs{list-style:none;padding:0;margin:6px 0}
+ul.refs li{padding-left:2em;text-indent:-2em;margin:7px 0;font-size:.92rem;word-break:break-word}
+ul.refs a{color:var(--azul)}
+footer{color:var(--gris);font-size:.8rem;text-align:center;padding:20px}
+@media (max-width:900px){
+ .layout{grid-template-columns:1fr}
+ nav.side{position:fixed;left:-290px;width:280px;top:56px;z-index:35;transition:left .25s;box-shadow:2px 0 10px rgba(0,0,0,.15)}
+ nav.side.open{left:0}
+ #menuBtn{display:inline-block}
+ .cli-wrap{grid-template-columns:1fr}
+ header.top .t2{display:none}
+}
+@media print{
+ header.top,nav.side,.btn,.card.sim,.noprint{display:none!important}
+ .layout{display:block}
+ body{background:#fff}
+ .bloque{break-inside:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <button id="menuBtn" aria-label="Abrir menú">☰</button>
+ <div><div class="t1">Unidad II · Comunicación de redes y direccionamiento IP</div><div class="t2">Material de estudio y práctica: Saber y Saber hacer</div></div>
+</header>
+<div class="layout">
+<nav class="side" id="side">
+ <a href="#inicio">Inicio</a>
+ <div class="grp">Temas</div>
+ <a href="#t1">1. Capa de red, IPv4 e IPv6</a>
+ <a class="sub" href="#t1s">Saber</a><a class="sub" href="#t1h">Saber hacer</a>
+ <a href="#t2">2. Introducción al enrutamiento</a>
+ <a class="sub" href="#t2s">Saber</a><a class="sub" href="#t2h">Saber hacer</a>
+ <a href="#t3">3. ARP</a>
+ <a class="sub" href="#t3s">Saber</a><a class="sub" href="#t3h">Saber hacer</a>
+ <a href="#t4">4. Configuración básica del router</a>
+ <a class="sub" href="#t4s">Saber</a><a class="sub" href="#t4h">Saber hacer</a>
+ <a href="#t5">5. Direccionamiento IPv4</a>
+ <a class="sub" href="#t5s">Saber</a><a class="sub" href="#t5h">Saber hacer</a>
+ <div class="grp">Cierre</div>
+ <a href="#final">Autoevaluación final</a>
+ <a href="#ref">Referencia rápida</a>
+ <a href="#biblio">Referencias bibliográficas</a>
+</nav>
+<main>
+
+<!-- ===================== INICIO ===================== -->
+<section id="inicio" class="tema">
+ <div class="hero">
+  <h1>Comunicación de redes y direccionamiento IP</h1>
+  <p><b>Propósito:</b> Determinarás los protocolos y estándares de la capa de red, así como la estructura de los protocolos IPv4 e IPv6, para realizar la configuración básica de un router.</p>
+  <div class="horas"><div><b>16 h</b>Saber</div><div><b>20 h</b>Saber hacer</div><div><b>36 h</b>Totales</div></div>
+ </div>
+ <div class="card">
+  <h4>¿Cómo usar este material?</h4>
+  <p>Cada tema está dividido en dos bloques:</p>
+  <div class="grid2">
+   <div class="mini"><span class="badge b-saber">Saber</span><br>Conceptos clave: lee, analiza las tablas y diagramas, y toma notas en tu cuaderno.</div>
+   <div class="mini"><span class="badge b-hacer">Saber hacer</span><br>Simuladores, retos y prácticas de laboratorio. Los ejercicios se generan al azar, así que puedes repetirlos todas las veces que quieras.</div>
+  </div>
+  <p>Al final de cada tema hay una evaluación corta (<span class="badge b-eval">Comprueba</span>) y al final de la unidad, una <a href="#final">autoevaluación</a> general. Para las prácticas de laboratorio se recomienda <b>Cisco Packet Tracer</b> o equipo físico.</p>
+ </div>
+ <div class="tcards">
+  <a href="#t1"><b>1. Capa de red, IPv4 e IPv6</b><span>Protocolos, estándares y estructura de los encabezados.</span></a>
+  <a href="#t2"><b>2. Introducción al enrutamiento</b><span>Hardware y software del router, arranque, MAC e IP.</span></a>
+  <a href="#t3"><b>3. ARP</b><span>Cómo se obtiene la MAC a partir de la IP.</span></a>
+  <a href="#t4"><b>4. Configuración básica</b><span>Modos del IOS y simulador de línea de comandos.</span></a>
+  <a href="#t5"><b>5. Direccionamiento IPv4</b><span>Máscaras, subredes, VLSM y esquemas de direccionamiento.</span></a>
+  <a href="#biblio"><b>📚 Referencias</b><span>Bibliografía, estándares RFC y lecturas recomendadas por tema.</span></a>
+ </div>
+</section>
+
+<!-- ===================== TEMA 1 ===================== -->
+<section id="t1" class="tema">
+ <h2>Tema 1 · Protocolos y estándares de la capa de red. IPv4 e IPv6</h2>
+
+ <div class="bloque saber" id="t1s">
+  <h3><span class="badge b-saber">Saber</span>1.1 ¿Qué hace la capa de red?</h3>
+  <p>La <b>capa de red</b> (capa 3 del modelo OSI; capa de <i>Internet</i> en TCP/IP) permite que los dispositivos finales intercambien datos <b>a través de distintas redes</b>. Su unidad de datos (PDU) es el <b>paquete</b>. Realiza cuatro procesos básicos:</p>
+  <div class="grid2">
+   <div class="mini"><b>1. Direccionamiento</b><br>Cada dispositivo final necesita una dirección lógica única (IPv4 o IPv6) para ser identificado.</div>
+   <div class="mini"><b>2. Encapsulación</b><br>Recibe el segmento de la capa de transporte y le agrega un encabezado IP con las direcciones de origen y destino.</div>
+   <div class="mini"><b>3. Enrutamiento</b><br>Los routers seleccionan la mejor ruta y reenvían el paquete salto a salto hacia la red de destino.</div>
+   <div class="mini"><b>4. Desencapsulación</b><br>El host de destino revisa que el paquete sea para él, quita el encabezado IP y entrega el segmento a la capa de transporte.</div>
+  </div>
+
+  <h3>1.2 Protocolos y estándares de la capa de red</h3>
+  <p>Un <b>protocolo</b> es un conjunto de reglas de comunicación; un <b>estándar</b> es un protocolo documentado y aprobado por un organismo. Los protocolos de Internet se publican como <b>RFC</b> (<i>Request for Comments</i>) del <b>IETF</b>.</p>
+  <div class="tw"><table class="t">
+   <tr><th>Protocolo</th><th>Función</th><th>Estándar</th></tr>
+   <tr><td><b>IPv4</b></td><td>Direccionamiento y entrega de paquetes con direcciones de 32 bits.</td><td>RFC 791</td></tr>
+   <tr><td><b>IPv6</b></td><td>Sucesor de IPv4, con direcciones de 128 bits y un encabezado simplificado.</td><td>RFC 8200</td></tr>
+   <tr><td><b>ICMPv4</b></td><td>Mensajes de control y error (<code>ping</code>, <code>tracert</code>, destino inalcanzable).</td><td>RFC 792</td></tr>
+   <tr><td><b>ICMPv6</b></td><td>Control y error en IPv6. Incluye <b>Neighbor Discovery</b> (ND), que reemplaza a ARP.</td><td>RFC 4443 / RFC 4861</td></tr>
+   <tr><td><b>ARP</b></td><td>Resuelve una dirección IPv4 a una dirección MAC (trabaja entre las capas 2 y 3).</td><td>RFC 826</td></tr>
+   <tr><td><b>Protocolos de enrutamiento</b></td><td>Permiten que los routers aprendan rutas automáticamente: RIP, OSPF, EIGRP, BGP.</td><td>RFC 2453 (RIPv2), RFC 2328 (OSPFv2), RFC 7868 (EIGRP), RFC 4271 (BGP)</td></tr>
+  </table></div>
+  <div class="grid3">
+   <div class="mini"><b>IETF</b><br>Desarrolla y publica los estándares de Internet (RFC).</div>
+   <div class="mini"><b>IANA / RIR</b><br>Administran y asignan direcciones IP. En México el registro regional es <b>LACNIC</b>.</div>
+   <div class="mini"><b>IEEE</b><br>Estándares de capas 1 y 2: Ethernet (802.3) y Wi‑Fi (802.11).</div>
+  </div>
+
+  <h3>1.3 Características básicas del protocolo IP</h3>
+  <div class="grid3">
+   <div class="mini"><b>Sin conexión</b><br>No establece una sesión antes de enviar datos. Cada paquete se envía de forma independiente, como una carta por correo.</div>
+   <div class="mini"><b>Máximo esfuerzo (no confiable)</b><br>No garantiza la entrega ni el orden, y no retransmite. Si se necesita confiabilidad, la proporciona <b>TCP</b> en la capa de transporte.</div>
+   <div class="mini"><b>Independiente de los medios</b><br>Funciona sobre cobre, fibra o inalámbrico. Sí debe respetar la <b>MTU</b> del medio (1500 bytes en Ethernet).</div>
+  </div>
+  <div class="nota"><b>Fragmentación:</b> si un paquete IPv4 es mayor que la MTU del siguiente enlace, un router puede dividirlo en fragmentos (a menos que el bit DF esté activado). En <b>IPv6 los routers no fragmentan</b>: solo el host de origen puede hacerlo.</div>
+
+  <h3>1.4 Encabezado IPv4</h3>
+  <p>Mide <b>20 bytes como mínimo</b> (hasta 60 con opciones). Cada fila representa 32 bits:</p>
+  <div class="hdrw"><div class="hdr">
+   <div class="rul" style="grid-column:span 8">0</div><div class="rul" style="grid-column:span 8">8</div><div class="rul" style="grid-column:span 8">16</div><div class="rul" style="grid-column:span 8;display:flex;justify-content:space-between"><span>24</span><span>31</span></div>
+   <div class="rn" style="grid-column:span 4">Versión<small>4 bits</small></div>
+   <div class="rm" style="grid-column:span 4">IHL<small>4 bits</small></div>
+   <div class="rn" style="grid-column:span 6">DSCP<small>6 bits</small></div>
+   <div class="rn" style="grid-column:span 2">ECN<small>2</small></div>
+   <div class="rn" style="grid-column:span 16">Longitud total<small>16 bits</small></div>
+   <div class="rm" style="grid-column:span 16">Identificación<small>16 bits</small></div>
+   <div class="rm" style="grid-column:span 3">Flags<small>3</small></div>
+   <div class="rm" style="grid-column:span 13">Desplazamiento de fragmento<small>13 bits</small></div>
+   <div class="rn" style="grid-column:span 8">TTL<small>8 bits</small></div>
+   <div class="rn" style="grid-column:span 8">Protocolo<small>8 bits</small></div>
+   <div class="rm" style="grid-column:span 16">Checksum del encabezado<small>16 bits</small></div>
+   <div class="rn" style="grid-column:span 32">Dirección IP de origen<small>32 bits</small></div>
+   <div class="rn" style="grid-column:span 32">Dirección IP de destino<small>32 bits</small></div>
+   <div class="rm" style="grid-column:span 32">Opciones (opcional, variable) + relleno</div>
+  </div></div>
+  <p class="leyenda"><span style="background:#dcefe3">Se conserva o renombra en IPv6</span><span style="background:#fbe3c2">Eliminado en IPv6</span></p>
+  <div class="tw"><table class="t">
+   <tr><th>Campo</th><th>Bits</th><th>Para qué sirve</th></tr>
+   <tr><td>Versión</td><td>4</td><td>Vale <code>0100</code> (4) en IPv4.</td></tr>
+   <tr><td>IHL</td><td>4</td><td>Longitud del encabezado en palabras de 32 bits. 5 × 4 = 20 bytes (sin opciones).</td></tr>
+   <tr><td>DSCP / ECN</td><td>6 / 2</td><td>Antes llamado <i>Tipo de servicio</i>. Prioriza tráfico (QoS), por ejemplo voz = EF (46). ECN avisa de congestión.</td></tr>
+   <tr><td>Longitud total</td><td>16</td><td>Tamaño de todo el paquete (encabezado + datos), hasta 65 535 bytes.</td></tr>
+   <tr><td>Identificación, Flags, Desplazamiento</td><td>16, 3, 13</td><td>Controlan la fragmentación. Flag <b>DF</b> = no fragmentar; <b>MF</b> = vienen más fragmentos.</td></tr>
+   <tr><td>TTL</td><td>8</td><td><i>Time to Live</i>: cada router le resta 1. Si llega a 0, el paquete se descarta y se envía un mensaje ICMP. Evita bucles infinitos.</td></tr>
+   <tr><td>Protocolo</td><td>8</td><td>Indica qué lleva dentro: <code>1</code> ICMP, <code>6</code> TCP, <code>17</code> UDP, <code>88</code> EIGRP, <code>89</code> OSPF.</td></tr>
+   <tr><td>Checksum</td><td>16</td><td>Detecta errores solo en el encabezado. Se recalcula en cada salto porque el TTL cambia.</td></tr>
+   <tr><td>IP origen / destino</td><td>32 + 32</td><td>Direcciones lógicas del emisor y del receptor. <b>No cambian</b> a lo largo del camino (salvo con NAT).</td></tr>
+  </table></div>
+
+  <h3>1.5 Limitaciones de IPv4 y llegada de IPv6</h3>
+  <div class="grid2">
+   <div class="mini"><b>Problemas de IPv4</b><ul class="lst"><li><b>Agotamiento</b>: solo ~4 300 millones de direcciones; IANA entregó sus últimos bloques en 2011.</li><li>Dependencia de <b>NAT</b>, que rompe la conectividad extremo a extremo.</li><li>Encabezado más complejo de procesar (checksum, fragmentación en routers).</li></ul></div>
+   <div class="mini"><b>Mejoras de IPv6</b><ul class="lst"><li>2<sup>128</sup> direcciones (≈ 3.4 × 10<sup>38</sup>).</li><li>Encabezado fijo de 40 bytes, más simple y rápido de procesar.</li><li>Sin broadcast (usa multicast) y con autoconfiguración (SLAAC).</li><li><b>Etiqueta de flujo</b> para tratar igual a los paquetes de un mismo flujo.</li></ul></div>
+  </div>
+
+  <h3>1.6 Encabezado IPv6</h3>
+  <div class="hdrw"><div class="hdr">
+   <div class="rul" style="grid-column:span 8">0</div><div class="rul" style="grid-column:span 8">8</div><div class="rul" style="grid-column:span 8">16</div><div class="rul" style="grid-column:span 8;display:flex;justify-content:space-between"><span>24</span><span>31</span></div>
+   <div class="rn" style="grid-column:span 4">Versión<small>4</small></div>
+   <div class="rn" style="grid-column:span 8">Clase de tráfico<small>8 bits</small></div>
+   <div class="nw" style="grid-column:span 20">Etiqueta de flujo<small>20 bits</small></div>
+   <div class="rn" style="grid-column:span 16">Longitud de carga útil<small>16 bits</small></div>
+   <div class="rn" style="grid-column:span 8">Siguiente encabezado<small>8 bits</small></div>
+   <div class="rn" style="grid-column:span 8">Límite de saltos<small>8 bits</small></div>
+   <div class="rn" style="grid-column:span 32;padding:22px 3px">Dirección IPv6 de origen<small>128 bits</small></div>
+   <div class="rn" style="grid-column:span 32;padding:22px 3px">Dirección IPv6 de destino<small>128 bits</small></div>
+  </div></div>
+  <p class="leyenda"><span style="background:#dcefe3">Equivalente en IPv4</span><span style="background:#d9e8f7">Campo nuevo</span></p>
+  <div class="tw"><table class="t">
+   <tr><th>IPv4</th><th>IPv6</th><th>Comentario</th></tr>
+   <tr><td>Tipo de servicio (DSCP/ECN)</td><td>Clase de tráfico</td><td>Misma función: prioridad/QoS.</td></tr>
+   <tr><td>Longitud total</td><td>Longitud de carga útil</td><td>En IPv6 no incluye los 40 bytes del encabezado.</td></tr>
+   <tr><td>Protocolo</td><td>Siguiente encabezado</td><td>6 TCP, 17 UDP, <b>58 ICMPv6</b>, o un encabezado de extensión.</td></tr>
+   <tr><td>TTL</td><td>Límite de saltos</td><td>Cada router resta 1.</td></tr>
+   <tr><td>IHL, Identificación, Flags, Desplazamiento, Checksum</td><td>— (eliminados)</td><td>La fragmentación pasa a un encabezado de extensión; el checksum lo hacen las capas 2 y 4.</td></tr>
+   <tr><td>—</td><td>Etiqueta de flujo</td><td>Nuevo: identifica paquetes de un mismo flujo (por ejemplo, video).</td></tr>
+  </table></div>
+
+  <h3>1.7 Representación de direcciones IPv6</h3>
+  <p>Una dirección IPv6 tiene 128 bits, escritos como <b>8 grupos (hextetos) de 4 dígitos hexadecimales</b> separados por <code>:</code>. Hay dos reglas para abreviarlas:</p>
+  <div class="grid2">
+   <div class="mini"><b>Regla 1: omitir ceros iniciales</b><br>En cada hexteto: <code>0db8</code> → <code>db8</code>, <code>0000</code> → <code>0</code>, <code>00a1</code> → <code>a1</code>. Solo se quitan los ceros de la <u>izquierda</u>.</div>
+   <div class="mini"><b>Regla 2: dos puntos dobles <code>::</code></b><br>Sustituyen una secuencia continua de hextetos en cero. Se usan <b>una sola vez</b> y en la secuencia más larga.</div>
+  </div>
+  <pre class="cli">Completa:   2001:0db8:0000:0000:0000:ff00:0042:8329
+Regla 1:    2001:db8:0:0:0:ff00:42:8329
+Regla 2:    <span class="c">2001:db8::ff00:42:8329</span></pre>
+  <div class="tw"><table class="t">
+   <tr><th>Tipo</th><th>Prefijo</th><th>Uso</th></tr>
+   <tr><td>Unidifusión global (GUA)</td><td><code>2000::/3</code></td><td>Equivalente a una IP pública; enrutable en Internet.</td></tr>
+   <tr><td>Enlace local (LLA)</td><td><code>fe80::/10</code></td><td>Solo es válida dentro del enlace. Todo dispositivo IPv6 tiene una; los routers la usan como puerta de enlace.</td></tr>
+   <tr><td>Local única (ULA)</td><td><code>fc00::/7</code></td><td>Uso privado, similar a las direcciones RFC 1918.</td></tr>
+   <tr><td>Multidifusión</td><td><code>ff00::/8</code></td><td><code>ff02::1</code> = todos los nodos; <code>ff02::2</code> = todos los routers.</td></tr>
+   <tr><td>Loopback / sin especificar</td><td><code>::1</code> / <code>::</code></td><td>Prueba local / dirección aún no asignada.</td></tr>
+   <tr><td>Documentación</td><td><code>2001:db8::/32</code></td><td>Reservada para ejemplos y laboratorios.</td></tr>
+  </table></div>
+  <p>Estructura típica de una GUA: <b>prefijo de enrutamiento global</b> (/48) + <b>ID de subred</b> (16 bits) + <b>ID de interfaz</b> (64 bits). Por eso casi todas las LAN IPv6 usan <b>/64</b>.</p>
+ </div>
+
+ <div class="bloque hacer" id="t1h">
+  <h3><span class="badge b-hacer">Saber hacer</span>Determinar los elementos del encabezado de un paquete</h3>
+  <div class="card sim">
+   <h4>🔎 Decodificador de encabezados IPv4 / IPv6</h4>
+   <p>Pega los bytes de un encabezado en hexadecimal (como los que muestra Wireshark) o carga un ejemplo. El decodificador detecta la versión automáticamente.</p>
+   <div class="row">
+    <button class="btn sec" data-ex="0">IPv4 · TCP</button>
+    <button class="btn sec" data-ex="1">IPv4 · ping (ICMP)</button>
+    <button class="btn sec" data-ex="2">IPv4 · voz (UDP)</button>
+    <button class="btn sec" data-ex="3">IPv4 · fragmento</button>
+    <button class="btn sec" data-ex="4">IPv6 · ICMPv6</button>
+    <button class="btn sec" data-ex="5">IPv6 · TCP</button>
+   </div>
+   <textarea id="dec-in" spellcheck="false" placeholder="45 00 00 3c 1c 46 40 00 40 06 b1 e6 ac 10 0a 63 ac 10 0a 0c"></textarea>
+   <div class="row"><button class="btn" id="dec-btn">Analizar encabezado</button></div>
+   <div id="dec-out" class="res"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>🎯 Reto: lee el encabezado</h4>
+   <p>Se genera un encabezado al azar. Sin usar el decodificador, determina los valores que se piden. <i>Tip: convierte de hexadecimal a decimal byte por byte.</i></p>
+   <div class="row"><label>Tipo: <select id="reto-tipo"><option value="4">IPv4</option><option value="6">IPv6</option></select></label><button class="btn" id="reto-new">Nuevo reto</button></div>
+   <pre class="cli" id="reto-hex">Pulsa «Nuevo reto».</pre>
+   <div id="reto-form" class="form-g"></div>
+   <div class="row"><button class="btn" id="reto-check" disabled>Revisar</button><button class="btn sec" id="reto-sol" disabled>Ver solución</button></div>
+   <div id="reto-res" class="res"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>✂️ Compresión y expansión de direcciones IPv6</h4>
+   <div class="row"><input type="text" id="v6-in" class="mono" size="42" value="2001:0db8:0000:0000:0000:ff00:0042:8329"><button class="btn" id="v6-btn">Analizar</button></div>
+   <div id="v6-out" class="res"></div>
+   <hr style="border:0;border-top:1px solid var(--borde);margin:16px 0">
+   <h4>Práctica</h4>
+   <div class="row"><label>Ejercicio: <select id="v6p-mode"><option value="c">Comprimir</option><option value="e">Expandir</option></select></label><button class="btn" id="v6p-new">Nueva dirección</button></div>
+   <p id="v6p-q" class="binv">—</p>
+   <div class="row"><input type="text" id="v6p-ans" class="mono" size="44" placeholder="Escribe tu respuesta"><button class="btn" id="v6p-check">Revisar</button></div>
+   <div id="v6p-res" class="res"></div>
+  </div>
+
+  <details class="noprint"><summary>Práctica de laboratorio: captura de encabezados con Wireshark o Packet Tracer</summary>
+   <ol class="pasos">
+    <li>En Packet Tracer, entra al modo <b>Simulación</b> y filtra solo <b>ICMP</b>.</li>
+    <li>Desde una PC, haz <code>ping</code> a otra. Da clic en el sobre del evento y abre la pestaña <b>Inbound/Outbound PDU Details</b>.</li>
+    <li>Identifica en la capa 3: versión, TTL, protocolo, IP origen y destino. Anota cómo cambia el TTL después de pasar por un router.</li>
+    <li>Repite con direcciones IPv6 configuradas y compara: ¿qué campos ya no aparecen?</li>
+    <li>(Opcional, Wireshark) Captura un <code>ping</code> real y copia los bytes del encabezado (clic derecho → <i>Copy → as Hex Stream</i>) para analizarlos en el decodificador.</li>
+   </ol>
+  </details>
+ </div>
+
+ <h3><span class="badge b-eval">Comprueba</span>Evaluación del tema 1</h3>
+ <div class="quiz" id="q-t1" data-quiz="t1"></div>
+</section>
+
+<!-- ===================== TEMA 2 ===================== -->
+<section id="t2" class="tema">
+ <h2>Tema 2 · Introducción al enrutamiento. MAC e IP</h2>
+
+ <div class="bloque saber" id="t2s">
+  <h3><span class="badge b-saber">Saber</span>2.1 El router es una computadora</h3>
+  <p>Un router tiene los mismos componentes que una computadora (CPU, memorias y sistema operativo), pero están optimizados para <b>interconectar redes y reenviar paquetes</b>. En los equipos Cisco, el sistema operativo es el <b>IOS</b> (<i>Internetwork Operating System</i>).</p>
+  <h4>Componentes de hardware</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Componente</th><th>Tipo</th><th>Qué almacena o hace</th></tr>
+   <tr><td><b>CPU</b></td><td>—</td><td>Ejecuta el IOS y procesa las decisiones de enrutamiento.</td></tr>
+   <tr><td><b>RAM</b></td><td>Volátil</td><td>IOS en ejecución, <b>running-config</b>, tabla de enrutamiento, tabla ARP y búferes de paquetes. <b>Se borra al apagar.</b></td></tr>
+   <tr><td><b>ROM</b></td><td>No volátil</td><td>POST, programa <b>bootstrap</b> y <b>ROMMON</b> (sistema de recuperación).</td></tr>
+   <tr><td><b>NVRAM</b></td><td>No volátil</td><td>Archivo de configuración de inicio: <b>startup-config</b>.</td></tr>
+   <tr><td><b>Flash</b></td><td>No volátil</td><td>Imagen del IOS y otros archivos del sistema.</td></tr>
+  </table></div>
+  <h4>Interfaces y puertos</h4>
+  <div class="grid3">
+   <div class="mini"><b>Interfaces LAN</b><br>Ethernet / GigabitEthernet (<code>G0/0/0</code>). Conectan redes locales. Cada una tiene una MAC y su propia red IP.</div>
+   <div class="mini"><b>Interfaces WAN</b><br>Serial, DSL, fibra. Conectan redes remotas o al proveedor de Internet.</div>
+   <div class="mini"><b>Puertos de administración</b><br><b>Consola</b> (RJ‑45 o USB) para configuración local inicial; <b>AUX</b> para acceso por módem. No reenvían paquetes.</div>
+  </div>
+  <h4>Componentes de software</h4>
+  <ul class="lst">
+   <li><b>IOS</b>: sistema operativo, se guarda en Flash y se ejecuta en RAM.</li>
+   <li><b>running-config</b>: configuración activa (RAM). Cualquier comando de configuración la modifica <i>de inmediato</i>.</li>
+   <li><b>startup-config</b>: configuración guardada (NVRAM) que se carga al encender.</li>
+   <li><b>Tabla de enrutamiento</b>: lista de redes conocidas y la interfaz o el siguiente salto para llegar a cada una.</li>
+  </ul>
+
+  <h3>2.2 Proceso de arranque del router</h3>
+  <div class="card sim">
+   <div class="comps" id="boot-comp">
+    <div data-c="cpu"><b>CPU</b>Procesador</div>
+    <div data-c="rom"><b>ROM</b>POST · bootstrap</div>
+    <div data-c="flash"><b>Flash</b>Imagen IOS</div>
+    <div data-c="nvram"><b>NVRAM</b>startup-config</div>
+    <div data-c="ram"><b>RAM</b>IOS · running-config</div>
+   </div>
+   <div class="stepbox" id="boot-text"></div>
+   <div class="row"><button class="btn sec" id="boot-prev">◀ Anterior</button><button class="btn" id="boot-next">Siguiente ▶</button></div>
+  </div>
+  <div class="nota al"><b>Registro de configuración:</b> el valor <code>0x2102</code> (predeterminado) indica que el router debe cargar el IOS desde Flash y la configuración desde NVRAM. Con <code>0x2142</code> ignora la NVRAM; se usa para recuperar contraseñas.</div>
+
+  <h3>2.3 Criterios y elementos para interconectar redes</h3>
+  <p>El router tiene dos funciones principales: <b>determinar la mejor ruta</b> y <b>reenviar el paquete</b> por la interfaz de salida adecuada. Cuando llega un paquete:</p>
+  <ol class="pasos">
+   <li>Desencapsula la trama de capa 2 y lee la <b>IP de destino</b>.</li>
+   <li>Busca en la tabla de enrutamiento la <b>coincidencia más larga</b> (<i>longest prefix match</i>): la ruta con más bits de red que coincidan con el destino.</li>
+   <li>Resta 1 al <b>TTL</b> (si llega a 0, descarta el paquete).</li>
+   <li>Reencapsula el paquete en una <b>nueva trama</b> con MAC de origen y destino nuevas, y lo envía por la interfaz de salida.</li>
+  </ol>
+  <div class="grid2">
+   <div class="mini"><b>¿De dónde salen las rutas?</b><ul class="lst">
+    <li><code>C</code> / <code>L</code>: redes <b>directamente conectadas</b> y la dirección local de la interfaz. Aparecen al configurar una IP y activar la interfaz.</li>
+    <li><code>S</code>: <b>estáticas</b>, configuradas a mano.</li>
+    <li><code>O</code>, <code>D</code>, <code>R</code>, <code>B</code>: <b>dinámicas</b> (OSPF, EIGRP, RIP, BGP).</li>
+    <li><code>S*</code> <code>0.0.0.0/0</code>: <b>ruta predeterminada</b> o «puerta de enlace de último recurso».</li></ul></div>
+   <div class="mini"><b>Criterios para elegir una ruta</b><ul class="lst">
+    <li><b>Coincidencia más larga</b>: siempre gana el prefijo más específico.</li>
+    <li><b>Distancia administrativa</b> (confiabilidad de la fuente): conectada 0, estática 1, EIGRP 90, OSPF 110, RIP 120.</li>
+    <li><b>Métrica</b> dentro del mismo protocolo: saltos (RIP), costo (OSPF), ancho de banda y retardo (EIGRP).</li></ul></div>
+  </div>
+  <p><b>Elementos que hacen posible la interconexión:</b> dispositivos intermedios (routers, switches), medios de transmisión, direccionamiento lógico (IP) y físico (MAC), la <b>puerta de enlace predeterminada</b> en cada host, las tablas de enrutamiento y los protocolos que las mantienen.</p>
+
+  <h3>2.4 Direcciones MAC e IP: ¿por qué se necesitan ambas?</h3>
+  <div class="tw"><table class="t">
+   <tr><th></th><th>Dirección MAC</th><th>Dirección IP</th></tr>
+   <tr><td>Capa</td><td>2 – Enlace de datos</td><td>3 – Red</td></tr>
+   <tr><td>Tamaño</td><td>48 bits (12 dígitos hex): <code>00-1A-2B-3C-4D-5E</code></td><td>32 bits IPv4 / 128 bits IPv6</td></tr>
+   <tr><td>Asignación</td><td>Grabada en la tarjeta de red por el fabricante (OUI + número de serie)</td><td>Configurada manualmente o por DHCP/SLAAC</td></tr>
+   <tr><td>Analogía</td><td>Nombre de la persona</td><td>Domicilio postal</td></tr>
+   <tr><td>Alcance</td><td>Entrega <b>dentro de la misma red</b> (de un dispositivo al siguiente)</td><td>Entrega <b>de extremo a extremo</b>, de origen a destino final</td></tr>
+   <tr><td>¿Cambia en cada router?</td><td><b>Sí</b>, en cada salto se crea una trama nueva</td><td><b>No</b>, se mantiene de origen a destino (salvo con NAT)</td></tr>
+  </table></div>
+  <div class="card sim">
+   <h4>🚚 El viaje de un paquete</h4>
+   <p>PC1 envía un paquete a PC2, que está en otra red. Avanza paso a paso y observa qué cambia (en amarillo) en cada salto.</p>
+   <svg id="trip-svg" viewBox="0 0 800 170">
+    <line class="lnk" id="trip-l1" x1="120" y1="80" x2="300" y2="80"/>
+    <line class="lnk" id="trip-l2" x1="300" y1="80" x2="500" y2="80"/>
+    <line class="lnk" id="trip-l3" x1="500" y1="80" x2="680" y2="80"/>
+    <g class="node" id="trip-n-PC1"><rect x="60" y="50" width="120" height="60" rx="8"/><text x="120" y="76">PC1</text><text class="s" x="120" y="95">192.168.10.10</text></g>
+    <g class="node" id="trip-n-R1"><rect x="250" y="50" width="100" height="60" rx="30"/><text x="300" y="85">R1</text></g>
+    <g class="node" id="trip-n-R2"><rect x="450" y="50" width="100" height="60" rx="30"/><text x="500" y="85">R2</text></g>
+    <g class="node" id="trip-n-PC2"><rect x="620" y="50" width="120" height="60" rx="8"/><text x="680" y="76">PC2</text><text class="s" x="680" y="95">192.168.20.20</text></g>
+    <text x="210" y="140" font-size="11" fill="#5a6a65" text-anchor="middle">192.168.10.0/24</text>
+    <text x="400" y="140" font-size="11" fill="#5a6a65" text-anchor="middle">10.0.0.0/30</text>
+    <text x="590" y="140" font-size="11" fill="#5a6a65" text-anchor="middle">192.168.20.0/24</text>
+   </svg>
+   <div class="stepbox" id="trip-text"></div>
+   <div id="trip-frame"></div>
+   <div class="row"><button class="btn sec" id="trip-prev">◀ Anterior</button><button class="btn" id="trip-next">Siguiente salto ▶</button></div>
+  </div>
+ </div>
+
+ <div class="bloque hacer" id="t2h">
+  <h3><span class="badge b-hacer">Saber hacer</span>Validar la conexión física y el arranque del router</h3>
+  <div class="card">
+   <h4>✅ Lista de verificación de conexión física</h4>
+   <div class="checkl">
+    <label><input type="checkbox"> El router está conectado a la corriente y el interruptor está encendido; el LED <b>SYS/PWR</b> está en verde.</label>
+    <label><input type="checkbox"> El <b>cable de consola</b> (RJ‑45 a DB‑9/USB, «rollover») va del puerto <b>CONSOLE</b> del router a la PC.</label>
+    <label><input type="checkbox"> PC ↔ switch y switch ↔ router: cable <b>directo</b> (straight‑through).</label>
+    <label><input type="checkbox"> PC ↔ router directo o router ↔ router por Ethernet: cable <b>cruzado</b> (si los equipos no tienen Auto‑MDIX).</label>
+    <label><input type="checkbox"> Enlace serial: el extremo <b>DCE</b> tiene configurado <code>clock rate</code>.</label>
+    <label><input type="checkbox"> Los LED de enlace de las interfaces usadas están en <b>verde</b> (ámbar = negociando o bloqueado; apagado = sin enlace).</label>
+    <label><input type="checkbox"> Emulador de terminal (PuTTY, Tera Term o la pestaña <i>Terminal</i> de Packet Tracer) configurado en <b>9600 bps, 8 bits de datos, sin paridad, 1 bit de parada, sin control de flujo</b> (9600 8N1).</label>
+   </div>
+  </div>
+
+  <div class="card">
+   <h4>🖥️ Interpretar <code>show version</code></h4>
+   <p>Después del arranque, este comando confirma qué cargó el router. Relaciona cada número con su explicación:</p>
+<pre class="cli">R1# show version
+Cisco IOS XE Software, Version 16.09.04            <span class="c">①</span>
+ROM: IOS-XE ROMMON                                  <span class="c">②</span>
+R1 uptime is 2 hours, 14 minutes                    <span class="c">③</span>
+System image file is "bootflash:isr4300-universalk9.16.09.04.SPA.bin"  <span class="c">④</span>
+cisco ISR4321/K9 (1RU) processor with 1647778K/6147K bytes of memory.  <span class="c">⑤</span>
+2 Gigabit Ethernet interfaces                       <span class="c">⑥</span>
+32768K bytes of non-volatile configuration memory.  <span class="c">⑦</span>
+3223551K bytes of flash memory at bootflash:.       <span class="c">⑧</span>
+Configuration register is 0x2102                    <span class="c">⑨</span></pre>
+   <div class="grid3">
+    <div class="mini">① Versión del IOS en ejecución.</div>
+    <div class="mini">② Versión del bootstrap/ROMMON (ROM).</div>
+    <div class="mini">③ Tiempo encendido: útil para detectar reinicios inesperados.</div>
+    <div class="mini">④ Archivo IOS cargado desde Flash.</div>
+    <div class="mini">⑤ Modelo y memoria RAM.</div>
+    <div class="mini">⑥ Interfaces físicas detectadas.</div>
+    <div class="mini">⑦ Tamaño de la NVRAM.</div>
+    <div class="mini">⑧ Tamaño de la Flash.</div>
+    <div class="mini">⑨ Registro de configuración (arranque normal).</div>
+   </div>
+  </div>
+
+  <div class="card sim">
+   <h4>🩺 Diagnóstico: <code>show ip interface brief</code></h4>
+   <p>Para cada salida, elige el diagnóstico correcto. Recuerda: <b>Status</b> = capa 1 (física) y <b>Protocol</b> = capa 2 (enlace).</p>
+   <div class="diag" id="diag"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>🧭 Ejercicio: ¿por dónde sale el paquete?</h4>
+   <p>Observa la tabla de enrutamiento de R1 y elige cómo reenviará cada destino. Aplica la <b>coincidencia más larga</b>.</p>
+<pre class="cli">R1# show ip route
+Gateway of last resort is 192.168.20.254 to network 0.0.0.0
+
+S*    0.0.0.0/0 [1/0] via 192.168.20.254
+      172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks
+S        172.16.0.0/16 [1/0] via 192.168.20.2
+S        172.16.8.0/22 [1/0] via 192.168.10.254
+C     192.168.10.0/24 is directly connected, GigabitEthernet0/0/0
+L     192.168.10.1/32 is directly connected, GigabitEthernet0/0/0
+C     192.168.20.0/24 is directly connected, GigabitEthernet0/0/1
+L     192.168.20.1/32 is directly connected, GigabitEthernet0/0/1</pre>
+   <div id="lpm"></div>
+   <div class="row"><button class="btn" id="lpm-check">Revisar</button></div>
+   <div id="lpm-res" class="res"></div>
+  </div>
+
+  <details class="noprint"><summary>Práctica de laboratorio: arranque y verificación del router</summary>
+   <ol class="pasos">
+    <li>Realiza las conexiones físicas de la lista de verificación (en Packet Tracer usa un router 4321, un switch 2960 y dos PC).</li>
+    <li>Abre la terminal por consola y enciende el router. Observa los mensajes del POST y la descompresión del IOS.</li>
+    <li>Si aparece <i>«Would you like to enter the initial configuration dialog? [yes/no]»</i>, responde <code>no</code>. ¿Por qué apareció este mensaje? (Pista: NVRAM).</li>
+    <li>Ejecuta <code>show version</code> e identifica los nueve elementos del ejemplo anterior.</li>
+    <li>Ejecuta <code>show ip interface brief</code> y anota el estado de cada interfaz.</li>
+    <li>Cuida el equipo: no dobles los cables, no fuerces los conectores y apaga el equipo correctamente al terminar.</li>
+   </ol>
+  </details>
+ </div>
+
+ <h3><span class="badge b-eval">Comprueba</span>Evaluación del tema 2</h3>
+ <div class="quiz" id="q-t2" data-quiz="t2"></div>
+</section>
+
+<!-- ===================== TEMA 3 ===================== -->
+<section id="t3" class="tema">
+ <h2>Tema 3 · ARP: Protocolo de Resolución de Direcciones</h2>
+
+ <div class="bloque saber" id="t3s">
+  <h3><span class="badge b-saber">Saber</span>3.1 ¿Qué es ARP y por qué se necesita?</h3>
+  <p>Para enviar un paquete por Ethernet, el host debe colocarlo dentro de una <b>trama</b>, y la trama necesita una <b>MAC de destino</b>. El host conoce la IP de destino, pero no su MAC. <b>ARP</b> (RFC 826) resuelve una <b>dirección IPv4 conocida → dirección MAC desconocida</b> dentro de la misma red local (dominio de difusión).</p>
+  <p>Cada dispositivo guarda los resultados en su <b>tabla ARP</b> (caché en RAM), para no tener que preguntar cada vez.</p>
+
+  <h3>3.2 ¿Cómo funciona?</h3>
+  <h4>Paso 0: ¿el destino está en mi red?</h4>
+  <p>El host aplica un <b>AND</b> entre la IP de destino y su máscara, y compara el resultado con su propia red:</p>
+  <div class="grid2">
+   <div class="mini"><b>Misma red</b> → busca la MAC <b>del destino</b>.</div>
+   <div class="mini"><b>Red remota</b> → busca la MAC de su <b>puerta de enlace predeterminada</b> (el router). Nunca hace ARP para una IP de otra red.</div>
+  </div>
+  <h4>Pasos de la resolución</h4>
+  <ol class="pasos">
+   <li>Busca la IP en su tabla ARP. Si la encuentra, usa esa MAC y no hace nada más.</li>
+   <li>Si no la encuentra, envía una <b>solicitud ARP (ARP Request)</b> en una trama <b>broadcast</b> (MAC destino <code>FF-FF-FF-FF-FF-FF</code>, EtherType <code>0x0806</code>): «¿Quién tiene la IP X? Responde a la IP Y».</li>
+   <li>El switch reenvía la trama por todos sus puertos. Todos los dispositivos la procesan, pero <b>solo responde quien tiene esa IP</b>; los demás la descartan.</li>
+   <li>El dueño de la IP guarda la IP y MAC del solicitante y envía una <b>respuesta ARP (ARP Reply) unicast</b>.</li>
+   <li>El solicitante guarda la entrada en su tabla ARP y ya puede enviar la trama.</li>
+  </ol>
+  <h4>Campos del mensaje ARP</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Campo</th><th>Valor típico</th></tr>
+   <tr><td>Tipo de hardware / Tipo de protocolo</td><td>1 (Ethernet) / 0x0800 (IPv4)</td></tr>
+   <tr><td>Longitud de hardware / de protocolo</td><td>6 bytes / 4 bytes</td></tr>
+   <tr><td>Operación</td><td><b>1 = Request</b>, <b>2 = Reply</b></td></tr>
+   <tr><td>MAC e IP del emisor</td><td>Datos de quien envía el mensaje</td></tr>
+   <tr><td>MAC e IP del destino</td><td>En una solicitud, la MAC va en ceros: <code>00-00-00-00-00-00</code></td></tr>
+  </table></div>
+
+  <h3>3.3 Tabla ARP, problemas y seguridad</h3>
+  <div class="grid2">
+   <div class="mini"><b>Entradas dinámicas y estáticas</b><br>Las dinámicas se aprenden con ARP y caducan (en Windows, en segundos o minutos; en Cisco IOS, 4 horas por defecto). Las estáticas se agregan a mano y no caducan.</div>
+   <div class="mini"><b>ARP gratuito</b><br>Un host anuncia su propia IP sin que nadie se lo pida. Sirve para actualizar tablas y detectar IP duplicadas.</div>
+   <div class="mini"><b>Exceso de broadcasts</b><br>Si muchos equipos encienden al mismo tiempo, las solicitudes ARP pueden afectar el rendimiento. Segmentar la red (tema 5) lo reduce.</div>
+   <div class="mini"><b>ARP spoofing</b><br>Un atacante envía respuestas ARP falsas para hacerse pasar por la puerta de enlace (ataque «man‑in‑the‑middle»). Se mitiga con <b>DAI</b> (<i>Dynamic ARP Inspection</i>) en switches empresariales.</div>
+  </div>
+  <div class="nota"><b>¿Y en IPv6?</b> IPv6 no usa ARP. En su lugar usa <b>Neighbor Discovery</b> (ICMPv6): un <b>Neighbor Solicitation (NS)</b> enviado a una dirección multicast y un <b>Neighbor Advertisement (NA)</b> como respuesta.</div>
+  <h4>Comandos para consultar y limpiar la tabla ARP</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Sistema</th><th>Ver tabla</th><th>Borrar tabla</th></tr>
+   <tr><td>Windows / PC de Packet Tracer</td><td><code>arp -a</code></td><td><code>arp -d *</code> (como administrador)</td></tr>
+   <tr><td>Linux</td><td><code>ip neigh show</code></td><td><code>sudo ip neigh flush all</code></td></tr>
+   <tr><td>Router Cisco</td><td><code>show ip arp</code></td><td><code>clear arp-cache</code></td></tr>
+  </table></div>
+ </div>
+
+ <div class="bloque hacer" id="t3h">
+  <h3><span class="badge b-hacer">Saber hacer</span>Determinar el funcionamiento de ARP</h3>
+  <div class="card sim">
+   <h4>🧪 Simulador ARP</h4>
+   <p>Red <code>192.168.1.0/24</code>, puerta de enlace <code>192.168.1.1</code>. Elige origen y destino y avanza paso a paso. Repite el mismo envío y observa qué cambia cuando la entrada ya está en la tabla.</p>
+   <div class="row">
+    <label>Origen: <select id="arp-src"><option value="A">PC-A (.10)</option><option value="B">PC-B (.20)</option><option value="C">PC-C (.30)</option></select></label>
+    <label>Destino: <select id="arp-dst"><option value="B">PC-B (192.168.1.20)</option><option value="A">PC-A (192.168.1.10)</option><option value="C">PC-C (192.168.1.30)</option><option value="R">Router (192.168.1.1)</option><option value="S">Servidor remoto (172.16.5.100)</option></select></label>
+    <button class="btn" id="arp-start">Enviar ping</button>
+    <button class="btn" id="arp-next" disabled>Siguiente paso ▶</button>
+    <button class="btn sec" id="arp-clear">Borrar tablas ARP</button>
+   </div>
+   <svg id="arp-svg" viewBox="0 0 800 280">
+    <line class="lnk" id="arp-l-A" x1="380" y1="80" x2="100" y2="190"/>
+    <line class="lnk" id="arp-l-B" x1="380" y1="80" x2="260" y2="190"/>
+    <line class="lnk" id="arp-l-C" x1="380" y1="80" x2="420" y2="190"/>
+    <line class="lnk" id="arp-l-R" x1="380" y1="80" x2="590" y2="190"/>
+    <line class="lnk" id="arp-l-S" x1="590" y1="190" x2="715" y2="80"/>
+    <g class="node" id="arp-n-SW"><rect x="320" y="45" width="120" height="40" rx="6"/><text x="380" y="70">Switch</text></g>
+    <g class="node" id="arp-n-A"><rect x="45" y="190" width="110" height="64" rx="8"/><text x="100" y="214">PC-A</text><text class="s" x="100" y="231">192.168.1.10</text><text class="s" x="100" y="246">…00-0A</text></g>
+    <g class="node" id="arp-n-B"><rect x="205" y="190" width="110" height="64" rx="8"/><text x="260" y="214">PC-B</text><text class="s" x="260" y="231">192.168.1.20</text><text class="s" x="260" y="246">…00-0B</text></g>
+    <g class="node" id="arp-n-C"><rect x="365" y="190" width="110" height="64" rx="8"/><text x="420" y="214">PC-C</text><text class="s" x="420" y="231">192.168.1.30</text><text class="s" x="420" y="246">…00-0C</text></g>
+    <g class="node" id="arp-n-R"><rect x="530" y="190" width="120" height="64" rx="30"/><text x="590" y="214">Router R1</text><text class="s" x="590" y="231">192.168.1.1</text><text class="s" x="590" y="246">…22-33</text></g>
+    <g class="node" id="arp-n-S"><ellipse cx="715" cy="62" rx="78" ry="40"/><text x="715" y="58">Internet / WAN</text><text class="s" x="715" y="76">172.16.5.100</text></g>
+   </svg>
+   <div class="stepbox" id="arp-step">Elige un origen y un destino y pulsa <b>Enviar ping</b>.</div>
+   <div id="arp-frame"></div>
+   <h4>Tablas ARP</h4>
+   <div class="arpt" id="arp-tables"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>📝 Analiza la situación</h4>
+   <div class="quiz" id="q-t3a" data-quiz="t3a"></div>
+  </div>
+
+  <details class="noprint"><summary>Práctica de laboratorio: observar ARP en Packet Tracer</summary>
+   <ol class="pasos">
+    <li>Arma la topología del simulador: 3 PC y un switch 2960 conectados a la G0/0/0 de un router. Configura las IP y la puerta de enlace <code>192.168.1.1</code>.</li>
+    <li>En cada PC abre <i>Command Prompt</i> y ejecuta <code>arp -a</code>. Anota el resultado (tabla vacía).</li>
+    <li>Cambia a modo <b>Simulación</b> y filtra los eventos <b>ARP</b> e <b>ICMP</b>.</li>
+    <li>Haz <code>ping 192.168.1.20</code> desde PC-A. Revisa la trama ARP: MAC destino, operación y campos de IP.</li>
+    <li>Vuelve a ejecutar <code>arp -a</code> en PC-A y en PC-B. ¿Por qué PC-B también aprendió a PC-A?</li>
+    <li>Configura una red remota y haz ping hacia ella: ¿de quién es la MAC que aprende PC-A?</li>
+    <li>En el router, ejecuta <code>show ip arp</code>.</li>
+   </ol>
+  </details>
+ </div>
+
+ <h3><span class="badge b-eval">Comprueba</span>Evaluación del tema 3</h3>
+ <div class="quiz" id="q-t3" data-quiz="t3"></div>
+</section>
+
+<!-- ===================== TEMA 4 ===================== -->
+<section id="t4" class="tema">
+ <h2>Tema 4 · Configuración básica de ruteadores</h2>
+
+ <div class="bloque saber" id="t4s">
+  <h3><span class="badge b-saber">Saber</span>4.1 Modos de configuración del IOS</h3>
+  <p>El IOS organiza los comandos en <b>modos jerárquicos</b>. El <b>prompt</b> indica en qué modo estás:</p>
+  <div class="tw"><table class="t">
+   <tr><th>Modo</th><th>Prompt</th><th>Cómo entrar</th><th>Qué permite</th></tr>
+   <tr><td>EXEC de usuario</td><td><code>R1&gt;</code></td><td>Al iniciar sesión</td><td>Solo monitoreo básico (<code>ping</code>, algunos <code>show</code>).</td></tr>
+   <tr><td>EXEC privilegiado</td><td><code>R1#</code></td><td><code>enable</code></td><td>Todos los <code>show</code>, <code>copy</code>, <code>reload</code>, <code>debug</code>. Para regresar: <code>disable</code>.</td></tr>
+   <tr><td>Configuración global</td><td><code>R1(config)#</code></td><td><code>configure terminal</code></td><td>Cambios que afectan a todo el equipo (nombre, contraseñas, rutas).</td></tr>
+   <tr><td>Configuración de interfaz</td><td><code>R1(config-if)#</code></td><td><code>interface g0/0/0</code></td><td>Dirección IP, descripción, activar o desactivar la interfaz.</td></tr>
+   <tr><td>Configuración de línea</td><td><code>R1(config-line)#</code></td><td><code>line console 0</code> / <code>line vty 0 4</code></td><td>Acceso por consola o remoto (Telnet/SSH).</td></tr>
+  </table></div>
+  <div class="grid2">
+   <div class="mini"><b>Navegación</b><br><code>exit</code> sube un nivel. <code>end</code> o <kbd>Ctrl</kbd>+<kbd>Z</kbd> regresan directamente a EXEC privilegiado. <code>do</code> permite ejecutar comandos EXEC desde la configuración (<code>do show ip interface brief</code>).</div>
+   <div class="mini"><b>Ayudas</b><br><code>?</code> muestra los comandos disponibles. <kbd>Tab</kbd> completa un comando. Los comandos se pueden abreviar (<code>conf t</code>, <code>int g0/0/0</code>, <code>no shut</code>). <kbd>↑</kbd> recupera los comandos anteriores.</div>
+  </div>
+
+  <h3>4.2 Comandos de configuración básica</h3>
+  <div class="tw"><table class="t">
+   <tr><th>Tarea</th><th>Modo</th><th>Comando</th></tr>
+   <tr><td>Nombre del dispositivo</td><td>global</td><td><code>hostname R1</code></td></tr>
+   <tr><td>Evitar que un error de escritura se interprete como nombre de host</td><td>global</td><td><code>no ip domain-lookup</code></td></tr>
+   <tr><td>Contraseña de EXEC privilegiado (cifrada con hash)</td><td>global</td><td><code>enable secret class</code></td></tr>
+   <tr><td>Contraseña de consola</td><td>línea</td><td><code>line console 0</code> → <code>password cisco</code> → <code>login</code></td></tr>
+   <tr><td>Contraseña de acceso remoto (VTY)</td><td>línea</td><td><code>line vty 0 4</code> → <code>password cisco</code> → <code>login</code></td></tr>
+   <tr><td>Cifrar contraseñas en texto plano</td><td>global</td><td><code>service password-encryption</code></td></tr>
+   <tr><td>Longitud mínima de contraseñas</td><td>global</td><td><code>security passwords min-length 8</code></td></tr>
+   <tr><td>Aviso legal (banner)</td><td>global</td><td><code>banner motd #Acceso solo a personal autorizado#</code></td></tr>
+   <tr><td>Configurar una interfaz</td><td>interfaz</td><td><code>description …</code>, <code>ip address 192.168.10.1 255.255.255.0</code>, <code>ipv6 address 2001:db8:acad:10::1/64</code>, <code>no shutdown</code></td></tr>
+   <tr><td>Habilitar el enrutamiento IPv6</td><td>global</td><td><code>ipv6 unicast-routing</code></td></tr>
+   <tr><td>Guardar la configuración</td><td>privilegiado</td><td><code>copy running-config startup-config</code></td></tr>
+  </table></div>
+  <div class="nota al"><b>enable secret vs. enable password:</b> <code>enable password</code> se guarda en texto plano (o con cifrado tipo 7, que es reversible). <code>enable secret</code> usa un hash fuerte y, si ambas existen, el router siempre usa <b>secret</b>. Usa siempre <code>enable secret</code>.</div>
+
+  <h4>Puerta de enlace predeterminada</h4>
+  <div class="grid3">
+   <div class="mini"><b>En las PC</b><br>Es la IP de la interfaz del router en su LAN. Ej.: PC-A usa <code>192.168.10.1</code>.</div>
+   <div class="mini"><b>En un switch de capa 2</b><br>Sirve para administrarlo de forma remota: <code>ip default-gateway 192.168.10.1</code>.</div>
+   <div class="mini"><b>En el router</b><br>Se define una ruta predeterminada: <code>ip route 0.0.0.0 0.0.0.0 &lt;siguiente salto&gt;</code>.</div>
+  </div>
+
+  <h4>Acceso seguro por SSH (consola virtual)</h4>
+<pre class="cli"><span class="p">R1(config)#</span> ip domain-name escuela.local
+<span class="p">R1(config)#</span> username admin secret Cisco12345
+<span class="p">R1(config)#</span> crypto key generate rsa general-keys modulus 1024
+<span class="p">R1(config)#</span> ip ssh version 2
+<span class="p">R1(config)#</span> line vty 0 4
+<span class="p">R1(config-line)#</span> login local              <span class="c">! usa la base de usuarios local</span>
+<span class="p">R1(config-line)#</span> transport input ssh      <span class="c">! solo SSH, bloquea Telnet</span></pre>
+  <p>Requisitos de SSH: un hostname distinto de <i>Router</i>, un nombre de dominio, llaves RSA (de al menos 768 bits para SSHv2) y un usuario local.</p>
+
+  <h4>Comandos de verificación</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Comando</th><th>Muestra</th></tr>
+   <tr><td><code>show running-config</code></td><td>La configuración activa (RAM).</td></tr>
+   <tr><td><code>show startup-config</code></td><td>La configuración guardada (NVRAM).</td></tr>
+   <tr><td><code>show ip interface brief</code></td><td>Resumen de las interfaces: IP y estado.</td></tr>
+   <tr><td><code>show ipv6 interface brief</code></td><td>Lo mismo para IPv6.</td></tr>
+   <tr><td><code>show ip route</code></td><td>La tabla de enrutamiento.</td></tr>
+   <tr><td><code>show version</code></td><td>Hardware, IOS y memorias.</td></tr>
+   <tr><td><code>ping</code> / <code>traceroute</code></td><td>Conectividad y ruta.</td></tr>
+  </table></div>
+ </div>
+
+ <div class="bloque hacer" id="t4h">
+  <h3><span class="badge b-hacer">Saber hacer</span>Configurar el router en el simulador de línea de comandos</h3>
+  <div class="card">
+   <h4>Escenario</h4>
+   <div class="tw"><table class="t">
+    <tr><th>Dispositivo</th><th>Interfaz</th><th>IPv4 / máscara</th><th>IPv6</th><th>Puerta de enlace</th></tr>
+    <tr><td rowspan="2">R1</td><td>G0/0/0 (LAN Administración)</td><td>192.168.10.1 / 255.255.255.0</td><td>2001:db8:acad:10::1/64</td><td>—</td></tr>
+    <tr><td>G0/0/1 (LAN Laboratorio)</td><td>192.168.20.1 / 255.255.255.0</td><td>—</td><td>—</td></tr>
+    <tr><td>PC-A</td><td>NIC</td><td>192.168.10.10 / 255.255.255.0</td><td>—</td><td>192.168.10.1</td></tr>
+    <tr><td>PC-B</td><td>NIC</td><td>192.168.20.10 / 255.255.255.0</td><td>—</td><td>192.168.20.1</td></tr>
+   </table></div>
+   <p>Contraseñas: <code>class</code> para EXEC privilegiado y <code>cisco</code> para consola y VTY. <i>En equipos reales usa contraseñas robustas.</i></p>
+  </div>
+  <div class="card sim">
+   <div class="cli-wrap">
+    <div>
+     <div class="term" id="term">
+      <pre id="cli-out"></pre>
+      <div class="inl"><span id="cli-prompt">Router&gt;</span><input id="cli-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Línea de comandos"></div>
+     </div>
+     <div class="row"><button class="btn sec" id="cli-reset">Reiniciar simulador</button><span style="font-size:.82rem;color:var(--gris)">Admite abreviaturas, <kbd>Tab</kbd>, <kbd>?</kbd>, <kbd>↑</kbd>/<kbd>↓</kbd> y <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</span></div>
+    </div>
+    <div>
+     <h4 style="margin-top:0">Tareas</h4>
+     <ul class="tasks" id="cli-tasks"></ul>
+     <h4>Reto extra</h4>
+     <ul class="tasks" id="cli-bonus"></ul>
+    </div>
+   </div>
+   <details><summary>Ver una solución (inténtalo primero sin verla)</summary>
+<pre class="cli">enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Acceso solo a personal autorizado#
+interface g0/0/0
+ description LAN Administracion
+ ip address 192.168.10.1 255.255.255.0
+ ipv6 address 2001:db8:acad:10::1/64
+ no shutdown
+ exit
+interface g0/0/1
+ description LAN Laboratorio
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ end
+copy running-config startup-config
+show ip interface brief
+ping 192.168.10.10</pre>
+   </details>
+  </div>
+  <div class="nota">Prueba también: ejecuta <code>reload</code> <b>sin guardar</b> y revisa qué pasa con tu configuración. Así comprobarás la diferencia entre la RAM y la NVRAM. Usa <code>show running-config</code> antes y después de <code>service password-encryption</code> para ver cómo cambian las contraseñas.</div>
+
+  <details class="noprint"><summary>Práctica de laboratorio con equipo real o Packet Tracer</summary>
+   <ol class="pasos">
+    <li>Arma la topología del escenario (R1, switch, PC-A y PC-B).</li>
+    <li>Aplica la configuración por consola, igual que en el simulador.</li>
+    <li>Configura las PC con su IP, máscara y puerta de enlace (ver tema 5.6).</li>
+    <li>Verifica: <code>show ip interface brief</code>, <code>show ip route</code> y ping de PC-A a PC-B.</li>
+    <li>Configura SSH y conéctate desde PC-A con <code>ssh -l admin 192.168.10.1</code>.</li>
+    <li>Guarda la configuración y entrega tu <code>show running-config</code> como evidencia.</li>
+   </ol>
+  </details>
+ </div>
+
+ <h3><span class="badge b-eval">Comprueba</span>Evaluación del tema 4</h3>
+ <div class="quiz" id="q-t4" data-quiz="t4"></div>
+</section>
+
+<!-- ===================== TEMA 5 ===================== -->
+<section id="t5" class="tema">
+ <h2>Tema 5 · Direccionamiento IPv4</h2>
+
+ <div class="bloque saber" id="t5s">
+  <h3><span class="badge b-saber">Saber</span>5.1 Estructura de una dirección IPv4</h3>
+  <p>Una dirección IPv4 tiene <b>32 bits</b>, divididos en <b>4 octetos</b> de 8 bits que se escriben en decimal separados por puntos (<i>notación decimal punteada</i>). Cada octeto va de 0 a 255.</p>
+  <div class="tw"><table class="t" style="text-align:center">
+   <tr><th>Posición</th><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th></tr>
+   <tr><td><b>Valor</b></td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+   <tr><td>Ejemplo: 192</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+   <tr><td>Ejemplo: 168</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+
+  <h3>5.2 Porción de red, porción de host y máscara de subred</h3>
+  <p>Cada dirección tiene una <b>porción de red</b> (igual para todos los hosts de esa red) y una <b>porción de host</b> (única para cada dispositivo). La <b>máscara de subred</b> indica dónde termina una y empieza la otra: los <b>1</b> marcan la red y los <b>0</b>, los hosts. La <b>longitud de prefijo</b> (<code>/24</code>) es la cantidad de bits en 1.</p>
+  <p>Para obtener la dirección de red, el dispositivo hace un <b>AND lógico</b> bit a bit entre la IP y la máscara (1 AND 1 = 1; cualquier otro caso = 0):</p>
+<pre class="cli">IP       192.168.10.75   11000000.10101000.00001010.01<span class="c">001011</span>
+Máscara  255.255.255.192 11111111.11111111.11111111.11<span class="c">000000</span>   (/26)
+AND  →   192.168.10.64   11000000.10101000.00001010.01<span class="c">000000</span>   ← dirección de red</pre>
+  <div class="grid2">
+   <div class="mini"><b>Dirección de red</b>: todos los bits de host en 0 → <code>192.168.10.64</code></div>
+   <div class="mini"><b>Primer host</b>: dirección de red + 1 → <code>192.168.10.65</code></div>
+   <div class="mini"><b>Último host</b>: broadcast − 1 → <code>192.168.10.126</code></div>
+   <div class="mini"><b>Broadcast</b>: todos los bits de host en 1 → <code>192.168.10.127</code></div>
+  </div>
+  <p>Hosts utilizables = <b>2<sup>h</sup> − 2</b>, donde <i>h</i> es el número de bits de host (se restan la dirección de red y la de broadcast). Para /26: 2<sup>6</sup> − 2 = <b>62</b>.</p>
+
+  <h3>5.3 Tipos de direcciones IPv4</h3>
+  <div class="grid3">
+   <div class="mini"><b>Unidifusión (unicast)</b><br>De un host a un host.</div>
+   <div class="mini"><b>Difusión (broadcast)</b><br>A todos los hosts de la red. Limitada: <code>255.255.255.255</code>; dirigida: la de broadcast de una subred.</div>
+   <div class="mini"><b>Multidifusión (multicast)</b><br>A un grupo suscrito: <code>224.0.0.0</code> a <code>239.255.255.255</code>. Ej.: OSPF usa 224.0.0.5.</div>
+  </div>
+  <div class="tw"><table class="t">
+   <tr><th>Categoría</th><th>Rango</th><th>Notas</th></tr>
+   <tr><td><b>Privadas (RFC 1918)</b></td><td><code>10.0.0.0/8</code><br><code>172.16.0.0/12</code> (172.16 a 172.31)<br><code>192.168.0.0/16</code></td><td>Uso interno; no se enrutan en Internet. Salen a Internet mediante NAT.</td></tr>
+   <tr><td>Públicas</td><td>El resto del espacio unicast</td><td>Las asignan el ISP o el RIR (LACNIC).</td></tr>
+   <tr><td>Loopback</td><td><code>127.0.0.0/8</code></td><td><code>ping 127.0.0.1</code> prueba la pila TCP/IP local.</td></tr>
+   <tr><td>Enlace local (APIPA)</td><td><code>169.254.0.0/16</code></td><td>El host se la asigna solo si no obtiene respuesta de DHCP. Indica un problema.</td></tr>
+   <tr><td>Espacio compartido (CGNAT)</td><td><code>100.64.0.0/10</code></td><td>Lo usan los proveedores de Internet.</td></tr>
+   <tr><td>Documentación (TEST-NET)</td><td><code>192.0.2.0/24</code></td><td>Para ejemplos.</td></tr>
+  </table></div>
+  <h4>Clases (direccionamiento con clase, histórico)</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Clase</th><th>Primer octeto</th><th>Máscara predeterminada</th><th>Uso</th></tr>
+   <tr><td>A</td><td>1 – 126</td><td>255.0.0.0 (/8)</td><td>Redes muy grandes</td></tr>
+   <tr><td>B</td><td>128 – 191</td><td>255.255.0.0 (/16)</td><td>Redes medianas</td></tr>
+   <tr><td>C</td><td>192 – 223</td><td>255.255.255.0 (/24)</td><td>Redes pequeñas</td></tr>
+   <tr><td>D</td><td>224 – 239</td><td>—</td><td>Multicast</td></tr>
+   <tr><td>E</td><td>240 – 255</td><td>—</td><td>Experimental</td></tr>
+  </table></div>
+  <p>Hoy se usa el direccionamiento <b>sin clase (CIDR)</b>, en el que el prefijo puede tener cualquier longitud.</p>
+
+  <h3>5.4 Segmentación de la red</h3>
+  <p>Una red grande en un solo dominio de difusión sufre por el exceso de broadcasts (ARP, DHCP): baja el rendimiento, es más difícil de administrar y menos segura. <b>Segmentar</b> es dividirla en subredes más pequeñas. Cada subred es un dominio de difusión distinto, y los <b>routers no reenvían broadcasts</b>.</p>
+  <div class="grid3">
+   <div class="mini"><b>Por ubicación</b><br>Edificio A, piso 2, laboratorio 3.</div>
+   <div class="mini"><b>Por grupo o función</b><br>Docentes, alumnos, administración.</div>
+   <div class="mini"><b>Por tipo de dispositivo</b><br>Servidores, impresoras, cámaras IP, teléfonos.</div>
+  </div>
+
+  <h3>5.5 Proceso de división en subredes</h3>
+  <ol class="pasos">
+   <li><b>Identifica los requisitos</b>: cuántas subredes y cuántos hosts necesita cada una.</li>
+   <li><b>Pide bits prestados</b> a la porción de host: con <i>n</i> bits se obtienen <b>2<sup>n</sup></b> subredes (elige el <i>n</i> más pequeño tal que 2<sup>n</sup> ≥ subredes necesarias).</li>
+   <li><b>Comprueba los hosts</b>: con los <i>h</i> bits restantes hay <b>2<sup>h</sup> − 2</b> hosts por subred.</li>
+   <li><b>Calcula la nueva máscara</b>: prefijo original + <i>n</i>.</li>
+   <li><b>Obtén el incremento</b> (tamaño de bloque) = 256 − valor de la máscara en el octeto donde terminan los bits de red.</li>
+   <li><b>Enumera las subredes</b> sumando el incremento: red, primer host, último host y broadcast.</li>
+  </ol>
+  <h4>Ejemplo: dividir 192.168.1.0/24 en 4 subredes</h4>
+  <p>2<sup>2</sup> = 4 → se piden <b>2 bits</b> → nuevo prefijo <b>/26</b> (255.255.255.<b>192</b>) → incremento = 256 − 192 = <b>64</b> → 62 hosts por subred.</p>
+  <div class="tw"><table class="t">
+   <tr><th>Subred</th><th>Dirección de red</th><th>Primer host</th><th>Último host</th><th>Broadcast</th></tr>
+   <tr><td>0</td><td>192.168.1.0/26</td><td>192.168.1.1</td><td>192.168.1.62</td><td>192.168.1.63</td></tr>
+   <tr><td>1</td><td>192.168.1.64/26</td><td>192.168.1.65</td><td>192.168.1.126</td><td>192.168.1.127</td></tr>
+   <tr><td>2</td><td>192.168.1.128/26</td><td>192.168.1.129</td><td>192.168.1.190</td><td>192.168.1.191</td></tr>
+   <tr><td>3</td><td>192.168.1.192/26</td><td>192.168.1.193</td><td>192.168.1.254</td><td>192.168.1.255</td></tr>
+  </table></div>
+  <h4>VLSM: máscaras de subred de longitud variable</h4>
+  <p>Con subredes del mismo tamaño se desperdician direcciones (un enlace entre dos routers solo necesita 2). <b>VLSM</b> asigna a cada subred el tamaño justo: se ordenan los requisitos <b>de mayor a menor</b> y se asignan de forma consecutiva.</p>
+  <div class="tw"><table class="t">
+   <tr><th>Red (192.168.20.0/24)</th><th>Hosts</th><th>Prefijo</th><th>Dirección de red</th><th>Rango utilizable</th><th>Broadcast</th></tr>
+   <tr><td>Ventas</td><td>60</td><td>/26 (62)</td><td>192.168.20.0</td><td>.1 – .62</td><td>.63</td></tr>
+   <tr><td>Administración</td><td>28</td><td>/27 (30)</td><td>192.168.20.64</td><td>.65 – .94</td><td>.95</td></tr>
+   <tr><td>Dirección</td><td>12</td><td>/28 (14)</td><td>192.168.20.96</td><td>.97 – .110</td><td>.111</td></tr>
+   <tr><td>Enlace R1–R2</td><td>2</td><td>/30 (2)</td><td>192.168.20.112</td><td>.113 – .114</td><td>.115</td></tr>
+  </table></div>
+
+  <h3>5.6 Configurar los parámetros IPv4 en los dispositivos</h3>
+  <p>Todo host necesita <b>IP, máscara, puerta de enlace</b> y, para navegar por nombre, <b>DNS</b>. Puede configurarse de forma <b>estática</b> (manual: servidores, impresoras, routers) o <b>dinámica</b> (DHCP: equipos de usuario).</p>
+  <div class="grid2">
+   <div class="mini"><b>Windows (interfaz gráfica)</b><br><code>Win + R</code> → <code>ncpa.cpl</code> → clic derecho en el adaptador → <i>Propiedades</i> → <i>Protocolo de Internet versión 4</i> → <i>Usar la siguiente dirección IP</i>.</div>
+   <div class="mini"><b>Packet Tracer</b><br>Clic en la PC → <i>Desktop</i> → <i>IP Configuration</i> → <i>Static</i>. Escribe la IP, la máscara, el Default Gateway y el DNS.</div>
+  </div>
+<pre class="cli"><span class="c">:: Windows (CMD como administrador)</span>
+netsh interface ipv4 set address name="Ethernet" static 192.168.10.10 255.255.255.0 192.168.10.1
+netsh interface ipv4 set dns name="Ethernet" static 8.8.8.8
+ipconfig /all            <span class="c">:: verificar</span>
+ping 192.168.10.1        <span class="c">:: probar la puerta de enlace</span>
+
+<span class="c"># Linux</span>
+sudo ip addr add 192.168.10.10/24 dev eth0
+sudo ip route add default via 192.168.10.1
+ip addr show ; ip route</pre>
+  <div class="nota al"><b>Secuencia de verificación recomendada:</b> <code>ping 127.0.0.1</code> (pila TCP/IP) → <code>ping</code> a la IP propia → <code>ping</code> a la puerta de enlace → <code>ping</code> a un host remoto. El primer ping que falle indica dónde está el problema.</div>
+ </div>
+
+ <div class="bloque hacer" id="t5h">
+  <h3><span class="badge b-hacer">Saber hacer</span>Calcular y elaborar esquemas de direccionamiento</h3>
+
+  <div class="card sim">
+   <h4>🔢 Conversor binario ↔ decimal</h4>
+   <p>Haz clic en los bits para encenderlos o escribe un número del 0 al 255.</p>
+   <div class="bits" id="bin-bits"></div>
+   <div class="row"><label>Decimal: <input type="number" id="bin-dec" min="0" max="255" value="0" style="width:90px"></label><span class="binv" id="bin-txt"></span></div>
+   <div class="row"><button class="btn sec" id="bin-reto">Reto: convierte a binario</button><span id="bin-q"></span><input type="text" id="bin-ans" class="mono" size="10" placeholder="8 bits" style="display:none"><button class="btn" id="bin-chk" style="display:none">Revisar</button><span id="bin-res"></span></div>
+  </div>
+
+  <div class="card sim">
+   <h4>🧮 Calculadora de subred</h4>
+   <div class="row"><input type="text" id="calc-in" class="mono" size="30" value="192.168.10.75/26" placeholder="IP/prefijo o IP máscara"><button class="btn" id="calc-btn">Calcular</button></div>
+   <div id="calc-out" class="res"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>✂️ División en subredes de igual tamaño</h4>
+   <div class="row">
+    <label>Red: <input type="text" id="div-net" class="mono" size="20" value="192.168.1.0/24"></label>
+    <label>Dividir por: <select id="div-mode"><option value="s">número de subredes</option><option value="h">hosts por subred</option></select></label>
+    <input type="number" id="div-n" value="4" min="1" style="width:90px">
+    <button class="btn" id="div-btn">Dividir</button>
+   </div>
+   <div id="div-out" class="res"></div>
+  </div>
+
+  <div class="card sim">
+   <h4>📐 Diseñador VLSM: elaborar un esquema de direccionamiento</h4>
+   <div class="row"><label>Red asignada: <input type="text" id="vlsm-net" class="mono" size="20" value="192.168.20.0/24"></label></div>
+   <div id="vlsm-rows"></div>
+   <div class="row"><button class="btn sec" id="vlsm-add">+ Agregar subred</button><button class="btn sec" id="vlsm-ej">Cargar escenario del plantel</button><button class="btn" id="vlsm-btn">Generar esquema</button></div>
+   <div id="vlsm-out" class="res"></div>
+  </div>
+
+  <div class="card">
+   <h4>🏫 Actividad: esquema de direccionamiento del plantel</h4>
+   <p>Se te asignó la red <code>192.168.50.0/24</code>. Elabora en tu cuaderno la tabla de direccionamiento VLSM (red, máscara, primer y último host, broadcast) para:</p>
+   <div class="grid3">
+    <div class="mini">Laboratorio de cómputo 1: <b>50 hosts</b></div>
+    <div class="mini">Laboratorio de cómputo 2: <b>25 hosts</b></div>
+    <div class="mini">Administración: <b>12 hosts</b></div>
+    <div class="mini">Biblioteca: <b>6 hosts</b></div>
+    <div class="mini">Enlace R1–R2: <b>2 hosts</b></div>
+   </div>
+   <p>Después asigna la <b>primera dirección utilizable</b> de cada LAN a la interfaz del router y verifica tu trabajo con el botón <b>«Cargar escenario del plantel»</b> del diseñador VLSM. Contesta: ¿cuántas direcciones quedaron libres para crecer?</p>
+  </div>
+
+  <div class="card sim">
+   <h4>🏋️ Generador de ejercicios</h4>
+   <div class="row"><label>Nivel: <select id="pr-level"><option value="1">Básico (/25 a /30)</option><option value="2">Intermedio (/17 a /24)</option><option value="3">Avanzado (/9 a /16)</option></select></label><button class="btn" id="pr-new">Nuevo ejercicio</button></div>
+   <p style="font-size:1.15rem">Host: <b class="binv" id="pr-q">—</b></p>
+   <div class="form-g">
+    <label>Máscara (decimal)<input type="text" id="pr-mask" class="mono"></label>
+    <label>Dirección de red<input type="text" id="pr-net" class="mono"></label>
+    <label>Primer host utilizable<input type="text" id="pr-first" class="mono"></label>
+    <label>Último host utilizable<input type="text" id="pr-last" class="mono"></label>
+    <label>Broadcast<input type="text" id="pr-bc" class="mono"></label>
+    <label>Hosts utilizables<input type="text" id="pr-hosts" class="mono"></label>
+   </div>
+   <div class="row"><button class="btn" id="pr-check">Revisar</button><button class="btn sec" id="pr-sol">Ver solución</button><span id="pr-score"></span></div>
+   <div id="pr-res" class="res"></div>
+  </div>
+ </div>
+
+ <h3><span class="badge b-eval">Comprueba</span>Evaluación del tema 5</h3>
+ <div class="quiz" id="q-t5" data-quiz="t5"></div>
+</section>
+
+<!-- ===================== FINAL ===================== -->
+<section id="final" class="tema">
+ <h2>Autoevaluación final de la unidad</h2>
+ <p>15 preguntas tomadas al azar de todos los temas. Puedes generar una nueva versión cuantas veces quieras.</p>
+ <div class="row"><button class="btn" id="final-new">Generar nueva autoevaluación</button></div>
+ <div class="quiz" id="q-final" data-quiz="final"></div>
+</section>
+
+<!-- ===================== REFERENCIA ===================== -->
+<section id="ref" class="tema">
+ <h2>Referencia rápida</h2>
+ <div class="grid2">
+  <div class="card">
+   <h4>Comandos esenciales del IOS</h4>
+<pre class="cli">enable / disable
+configure terminal
+hostname R1
+enable secret &lt;clave&gt;
+line console 0 | line vty 0 4
+  password &lt;clave&gt;
+  login | login local
+  transport input ssh
+service password-encryption
+banner motd #texto#
+interface g0/0/0
+  description &lt;texto&gt;
+  ip address &lt;ip&gt; &lt;máscara&gt;
+  ipv6 address &lt;ipv6&gt;/&lt;prefijo&gt;
+  no shutdown
+ip route 0.0.0.0 0.0.0.0 &lt;siguiente salto&gt;
+copy running-config startup-config
+show ip interface brief
+show ip route | show ip arp
+show running-config</pre>
+  </div>
+  <div class="card">
+   <h4>Fórmulas</h4>
+   <ul class="lst">
+    <li>Subredes = 2<sup>bits prestados</sup></li>
+    <li>Hosts utilizables = 2<sup>bits de host</sup> − 2</li>
+    <li>Incremento = 256 − octeto significativo de la máscara</li>
+    <li>Red = IP AND máscara</li>
+    <li>Broadcast = red con todos los bits de host en 1</li>
+    <li>Wildcard = 255.255.255.255 − máscara</li>
+   </ul>
+   <h4>Números de protocolo</h4>
+   <p>ICMP 1 · TCP 6 · UDP 17 · ICMPv6 58 · EIGRP 88 · OSPF 89</p>
+   <h4>TTL iniciales típicos</h4>
+   <p>Linux/macOS 64 · Windows 128 · equipos de red 255</p>
+  </div>
+ </div>
+ <div class="card">
+  <h4>Tabla de prefijos</h4>
+  <div class="tw" id="ref-table"></div>
+ </div>
+</section>
+<!-- ===================== REFERENCIAS ===================== -->
+<section id="biblio" class="tema">
+ <h2>Referencias bibliográficas</h2>
+ <p>Formato APA, 7.ª edición. Los documentos RFC son gratuitos y son la fuente oficial de cada protocolo.</p>
+
+ <div class="card">
+  <h4>📚 Bibliografía básica</h4>
+  <ul class="refs">
+   <li>Cisco Networking Academy. (2020). <i>Introduction to Networks companion guide (CCNAv7)</i>. Cisco Press.</li>
+   <li>Johnson, A. (2020). <i>Introduction to networks labs and study guide (CCNAv7)</i>. Cisco Press.</li>
+   <li>Odom, W. (2024). <i>CCNA 200-301 official cert guide, volume 1</i> (2.ª ed.). Cisco Press.</li>
+   <li>Kurose, J. F., y Ross, K. W. (2017). <i>Redes de computadoras: un enfoque descendente</i> (7.ª ed.). Pearson.</li>
+   <li>Tanenbaum, A. S., y Wetherall, D. J. (2012). <i>Redes de computadoras</i> (5.ª ed.). Pearson Educación.</li>
+  </ul>
+  <h4>Bibliografía complementaria</h4>
+  <ul class="refs">
+   <li>Tanenbaum, A. S., Feamster, N., y Wetherall, D. J. (2021). <i>Computer networks</i> (6.ª ed.). Pearson.</li>
+   <li>Kurose, J. F., y Ross, K. W. (2022). <i>Computer networking: A top-down approach</i> (8.ª ed.). Pearson.</li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h4>📄 Estándares (RFC) citados en el material</h4>
+  <ul class="refs">
+   <li>Postel, J. (1981). <i>Internet Protocol</i> (RFC 791). IETF. <a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc791</a></li>
+   <li>Postel, J. (1981). <i>Internet Control Message Protocol</i> (RFC 792). IETF. <a href="https://www.rfc-editor.org/rfc/rfc792" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc792</a></li>
+   <li>Plummer, D. C. (1982). <i>An Ethernet Address Resolution Protocol</i> (RFC 826). IETF. <a href="https://www.rfc-editor.org/rfc/rfc826" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc826</a></li>
+   <li>Rekhter, Y., Moskowitz, B., Karrenberg, D., de Groot, G. J., y Lear, E. (1996). <i>Address allocation for private internets</i> (RFC 1918). IETF. <a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc1918</a></li>
+   <li>Nichols, K., Blake, S., Baker, F., y Black, D. (1998). <i>Definition of the Differentiated Services Field (DS Field) in the IPv4 and IPv6 headers</i> (RFC 2474). IETF. <a href="https://www.rfc-editor.org/rfc/rfc2474" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc2474</a></li>
+   <li>Retana, A., White, R., Fuller, V., y McPherson, D. (2000). <i>Using 31-bit prefixes on IPv4 point-to-point links</i> (RFC 3021). IETF. <a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc3021</a></li>
+   <li>Ramakrishnan, K., Floyd, S., y Black, D. (2001). <i>The addition of Explicit Congestion Notification (ECN) to IP</i> (RFC 3168). IETF. <a href="https://www.rfc-editor.org/rfc/rfc3168" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc3168</a></li>
+   <li>Cheshire, S., Aboba, B., y Guttman, E. (2005). <i>Dynamic configuration of IPv4 link-local addresses</i> (RFC 3927). IETF. <a href="https://www.rfc-editor.org/rfc/rfc3927" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc3927</a></li>
+   <li>Hinden, R., y Deering, S. (2006). <i>IP Version 6 addressing architecture</i> (RFC 4291). IETF. <a href="https://www.rfc-editor.org/rfc/rfc4291" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4291</a></li>
+   <li>Conta, A., Deering, S., y Gupta, M. (2006). <i>Internet Control Message Protocol (ICMPv6) for the Internet Protocol Version 6 (IPv6) specification</i> (RFC 4443). IETF. <a href="https://www.rfc-editor.org/rfc/rfc4443" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4443</a></li>
+   <li>Fuller, V., y Li, T. (2006). <i>Classless Inter-domain Routing (CIDR): The Internet address assignment and aggregation plan</i> (RFC 4632). IETF. <a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4632</a></li>
+   <li>Narten, T., Nordmark, E., Simpson, W., y Soliman, H. (2007). <i>Neighbor Discovery for IP version 6 (IPv6)</i> (RFC 4861). IETF. <a href="https://www.rfc-editor.org/rfc/rfc4861" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc4861</a></li>
+   <li>Arkko, J., Cotton, M., y Vegoda, L. (2010). <i>IPv4 address blocks reserved for documentation</i> (RFC 5737). IETF. <a href="https://www.rfc-editor.org/rfc/rfc5737" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5737</a></li>
+   <li>Kawamura, S., y Kawashima, M. (2010). <i>A recommendation for IPv6 address text representation</i> (RFC 5952). IETF. <a href="https://www.rfc-editor.org/rfc/rfc5952" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc5952</a></li>
+   <li>Weil, J., Kuarsingh, V., Donley, C., Liljenstolpe, C., y Azinger, M. (2012). <i>IANA-reserved IPv4 prefix for shared address space</i> (RFC 6598). IETF. <a href="https://www.rfc-editor.org/rfc/rfc6598" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc6598</a></li>
+   <li>Cotton, M., Vegoda, L., Bonica, R., y Haberman, B. (2013). <i>Special-purpose IP address registries</i> (RFC 6890). IETF. <a href="https://www.rfc-editor.org/rfc/rfc6890" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc6890</a></li>
+   <li>Deering, S., y Hinden, R. (2017). <i>Internet Protocol, Version 6 (IPv6) specification</i> (RFC 8200). IETF. <a href="https://www.rfc-editor.org/rfc/rfc8200" target="_blank" rel="noopener">https://www.rfc-editor.org/rfc/rfc8200</a></li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h4>🌐 Recursos en línea</h4>
+  <ul class="refs">
+   <li>Cisco Networking Academy. (s. f.). <i>CCNA: Introducción a redes</i> [Curso en línea] y <i>Cisco Packet Tracer</i> [Software]. <a href="https://www.netacad.com" target="_blank" rel="noopener">https://www.netacad.com</a></li>
+   <li>IANA. (s. f.). <i>IANA IPv4 special-purpose address registry</i>. <a href="https://www.iana.org/assignments/iana-ipv4-special-registry/" target="_blank" rel="noopener">https://www.iana.org/assignments/iana-ipv4-special-registry/</a></li>
+   <li>LACNIC. (s. f.). <i>Registro de Direcciones de Internet de América Latina y el Caribe</i>. <a href="https://www.lacnic.net" target="_blank" rel="noopener">https://www.lacnic.net</a></li>
+   <li>Wireshark Foundation. (s. f.). <i>Wireshark user's guide</i>. <a href="https://www.wireshark.org/docs/" target="_blank" rel="noopener">https://www.wireshark.org/docs/</a></li>
+  </ul>
+ </div>
+
+ <div class="card">
+  <h4>🗂️ Lecturas recomendadas por tema</h4>
+  <div class="tw"><table class="t">
+   <tr><th>Tema</th><th>Cisco NetAcad, ITN v7 (Companion Guide)</th><th>Odom (2024), vol. 1</th><th>Otras fuentes</th></tr>
+   <tr><td>1. Capa de red, IPv4 e IPv6</td><td>Cap. 8 «Network Layer» y cap. 12 «IPv6 Addressing»</td><td>Cap. 1 «Introduction to TCP/IP Networking»</td><td>Kurose y Ross (2017), cap. 4; RFC 791, RFC 8200, RFC 5952</td></tr>
+   <tr><td>2. Introducción al enrutamiento</td><td>Cap. 8 «Network Layer»</td><td>Cap. 16 «Operating Cisco Routers» y cap. 18 «IP Routing in the LAN»</td><td>Tanenbaum y Wetherall (2012), cap. 5</td></tr>
+   <tr><td>3. ARP</td><td>Cap. 9 «Address Resolution»</td><td>Cap. 19 «IP Addressing on Hosts»</td><td>RFC 826; RFC 4861 (ND en IPv6)</td></tr>
+   <tr><td>4. Configuración básica de ruteadores</td><td>Cap. 2 «Basic Switch and End Device Configuration» y cap. 10 «Basic Router Configuration»</td><td>Cap. 4 «Using the Command-Line Interface», cap. 16 y cap. 17 «Configuring IPv4 Addresses and Static Routes»</td><td>Johnson (2020), laboratorios de los caps. 2 y 10</td></tr>
+   <tr><td>5. Direccionamiento IPv4</td><td>Cap. 5 «Number Systems» y cap. 11 «IPv4 Addressing»</td><td>Caps. 11 a 15 (subnetting) y apéndice M «Variable-Length Subnet Masks»</td><td>RFC 1918, RFC 4632, RFC 6890</td></tr>
+  </table></div>
+ </div>
+</section>
+<footer>Unidad II · Comunicación de redes y direccionamiento IP · Material de apoyo para el estudiante</footer>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(s,c){return (c||document).querySelector(s);};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmtN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+
+/* ================= NAVEGACIÓN ================= */
+$('#menuBtn').addEventListener('click',function(){$('#side').classList.toggle('open');});
+$$('#side a').forEach(function(a){a.addEventListener('click',function(){$('#side').classList.remove('open');});});
+if('IntersectionObserver' in window){
+  var links={};$$('#side a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$$('#side a').forEach(function(x){x.classList.remove('act');});var l=links[e.target.id];if(l)l.classList.add('act');}});},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
+}
+
+/* ================= UTILIDADES IPv4 ================= */
+function ipToInt(s){if(typeof s!=='string')return null;var p=s.trim().split('.');if(p.length!==4)return null;var n=0;for(var i=0;i<4;i++){if(!/^\d{1,3}$/.test(p[i]))return null;var v=+p[i];if(v>255)return null;n=n*256+v;}return n;}
+function intToIp(n){n=n>>>0;return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function maskOf(p){return p===0?0:((0xFFFFFFFF<<(32-p))>>>0);}
+function prefixOf(m){var p=0,z=false;for(var i=31;i>=0;i--){var b=(m>>>i)&1;if(b){if(z)return -1;p++;}else z=true;}return p;}
+function toBin(n,b){return (n>>>0).toString(2).padStart(b||32,'0');}
+function binDot(n){var b=toBin(n);return b.slice(0,8)+'.'+b.slice(8,16)+'.'+b.slice(16,24)+'.'+b.slice(24);}
+function netInfo(ip,p){var m=maskOf(p),net=(ip&m)>>>0,bc=(net|(~m>>>0))>>>0,hosts,first,last;
+  if(p===32){hosts=1;first=last=net;}else if(p===31){hosts=2;first=net;last=bc;}else{hosts=Math.pow(2,32-p)-2;first=net+1;last=bc-1;}
+  return {ip:ip,p:p,mask:m,net:net,bc:bc,first:first,last:last,hosts:hosts,wild:(~m)>>>0};}
+function parseCidr(s){s=(s||'').trim();var m=s.match(/^(\d+\.\d+\.\d+\.\d+)\s*(?:\/\s*(\d{1,2})|\s+(\d+\.\d+\.\d+\.\d+))$/);if(!m)return null;var ip=ipToInt(m[1]);if(ip===null)return null;var p;if(m[2]!==undefined){p=+m[2];if(p>32)return null;}else{var mk=ipToInt(m[3]);if(mk===null)return null;p=prefixOf(mk);if(p<0)return null;}return {ip:ip,p:p};}
+function ipKind(n){var a=n>>>24,b=(n>>>16)&255,c=(n>>>8)&255;
+  if(n===0xFFFFFFFF)return 'Broadcast limitado';
+  if(a===10)return 'Privada (RFC 1918 · 10.0.0.0/8)';
+  if(a===172&&b>=16&&b<=31)return 'Privada (RFC 1918 · 172.16.0.0/12)';
+  if(a===192&&b===168)return 'Privada (RFC 1918 · 192.168.0.0/16)';
+  if(a===127)return 'Loopback (127.0.0.0/8)';
+  if(a===169&&b===254)return 'Enlace local / APIPA (169.254.0.0/16)';
+  if(a===100&&b>=64&&b<=127)return 'Espacio compartido CGNAT (100.64.0.0/10)';
+  if(a===0)return 'Reservada: «esta red» (0.0.0.0/8)';
+  if(a===192&&b===0&&c===2)return 'Documentación (TEST-NET-1)';
+  if(a>=224&&a<=239)return 'Multicast (clase D)';
+  if(a>=240)return 'Reservada / experimental (clase E)';
+  return 'Pública';}
+function ipClass(n){var a=n>>>24;if(a===0||a===127)return '—';if(a<128)return 'A';if(a<192)return 'B';if(a<224)return 'C';if(a<240)return 'D';return 'E';}
+
+/* ================= UTILIDADES IPv6 ================= */
+function expand6(s){s=(s||'').trim().toLowerCase();if(!s||!/^[0-9a-f:]+$/.test(s))return null;var d=s.split('::');if(d.length>2)return null;
+  var head=d[0]?d[0].split(':'):[],tail=(d.length===2&&d[1])?d[1].split(':'):[],all;
+  if(d.length===1){if(head.length!==8)return null;all=head;}else{if(head.length+tail.length>7)return null;var z=[];for(var i=0;i<8-head.length-tail.length;i++)z.push('0');all=head.concat(z,tail);}
+  for(var k=0;k<8;k++){if(!/^[0-9a-f]{1,4}$/.test(all[k]))return null;}
+  return all.map(function(h){return h.padStart(4,'0');});}
+function compress6(h){var t=h.map(function(x){return parseInt(x,16).toString(16);});var bs=-1,bl=0,cs=-1,cl=0;
+  for(var i=0;i<8;i++){if(t[i]==='0'){if(cs<0){cs=i;cl=1;}else cl++;if(cl>bl){bl=cl;bs=cs;}}else{cs=-1;cl=0;}}
+  if(bl<2)return t.join(':');return t.slice(0,bs).join(':')+'::'+t.slice(bs+bl).join(':');}
+function noLead6(h){return h.map(function(x){return parseInt(x,16).toString(16);}).join(':');}
+function kind6(h){var a=parseInt(h[0],16),all=h.join('');
+  if(/^0+$/.test(all))return 'Sin especificar (::)';
+  if(/^0{31}1$/.test(all))return 'Loopback (::1)';
+  if(h[0]==='2001'&&h[1]==='0db8')return 'Documentación (2001:db8::/32) · unidifusión global';
+  if((a&0xffc0)===0xfe80)return 'Enlace local (fe80::/10)';
+  if((a&0xfe00)===0xfc00)return 'Local única (fc00::/7)';
+  if((a&0xff00)===0xff00)return 'Multidifusión (ff00::/8)';
+  if((a&0xe000)===0x2000)return 'Unidifusión global (2000::/3)';
+  return 'Otra / reservada';}
+
+/* ================= QUIZZES ================= */
+var QZ={
+t1:[
+ {q:'¿Cuál es la PDU (unidad de datos) de la capa de red?',o:['Trama','Segmento','Paquete','Bit'],a:2,e:'La capa 3 encapsula el segmento de transporte en un <b>paquete</b>; la capa 2 lo encapsula después en una trama.'},
+ {q:'«IP no establece una sesión antes de enviar datos». ¿Qué característica describe?',o:['Máximo esfuerzo','Sin conexión','Independiente de los medios','Orientado a conexión'],a:1,e:'IP es <b>sin conexión</b>: cada paquete se envía sin acuerdo previo. La confiabilidad la aporta TCP.'},
+ {q:'¿Qué campo del encabezado IPv4 evita que un paquete circule indefinidamente?',o:['Protocolo','Identificación','TTL','Checksum'],a:2,e:'Cada router resta 1 al <b>TTL</b>; al llegar a 0, el paquete se descarta.'},
+ {q:'¿Cuánto mide el encabezado base de IPv6?',o:['20 bytes','Entre 20 y 60 bytes','40 bytes fijos','128 bytes'],a:2,e:'El encabezado IPv6 es fijo de <b>40 bytes</b>; las opciones van en encabezados de extensión.'},
+ {q:'¿Cuál es la forma correcta más comprimida de 2001:0db8:0000:0000:0000:0000:0000:0001?',o:['2001:db8::0::1','2001:db8::1','2001:0db8:1','2001:db8:::1'],a:1,e:'Se quitan los ceros iniciales y la secuencia de ceros se sustituye <b>una sola vez</b> por <code>::</code>.'},
+ {q:'Si el campo Protocolo de un paquete IPv4 vale 6, ¿qué transporta?',o:['ICMP','UDP','TCP','OSPF'],a:2,e:'1 = ICMP, <b>6 = TCP</b>, 17 = UDP, 89 = OSPF.'}
+],
+t2:[
+ {q:'¿En qué memoria se guarda el archivo startup-config?',o:['RAM','ROM','Flash','NVRAM'],a:3,e:'La <b>NVRAM</b> es no volátil y guarda la configuración de inicio.'},
+ {q:'¿Dónde reside la running-config?',o:['RAM','NVRAM','ROM','Flash'],a:0,e:'La configuración activa está en <b>RAM</b>; por eso se pierde si no se guarda.'},
+ {q:'Si el router no encuentra una imagen IOS válida, ¿qué ocurre?',o:['Entra en modo setup','Entra en modo ROMMON','Carga la startup-config','Se apaga'],a:1,e:'Sin IOS, el bootstrap deja al router en <b>ROMMON</b>, un entorno de recuperación en ROM.'},
+ {q:'Cuando un router reenvía un paquete a otra red, ¿qué cambia?',o:['La IP de origen y destino','Las direcciones MAC de origen y destino','El número de protocolo','Nada'],a:1,e:'Se crea una <b>trama nueva</b> con MAC distintas en cada salto. Las IP se mantienen (y el TTL baja 1).'},
+ {q:'La tabla tiene 10.0.0.0/8, 10.1.0.0/16 y 10.1.1.0/24. ¿Qué ruta se usa para llegar a 10.1.1.5?',o:['10.0.0.0/8','10.1.0.0/16','10.1.1.0/24','La ruta predeterminada'],a:2,e:'Gana la <b>coincidencia más larga</b>: /24 tiene más bits coincidentes.'},
+ {q:'¿Cuál es la distancia administrativa de una ruta estática?',o:['0','1','90','110'],a:1,e:'Conectada 0, <b>estática 1</b>, EIGRP 90, OSPF 110, RIP 120.'}
+],
+t3:[
+ {q:'¿A qué dirección MAC se envía una solicitud ARP?',o:['00-00-00-00-00-00','A la MAC del router','FF-FF-FF-FF-FF-FF','A la MAC del switch'],a:2,e:'La solicitud es <b>broadcast</b> porque aún no se conoce la MAC de destino.'},
+ {q:'¿Cómo se envía la respuesta ARP?',o:['Broadcast','Multicast','Unicast al solicitante','No se envía respuesta'],a:2,e:'El dueño de la IP responde <b>solo</b> a quien preguntó (unicast).'},
+ {q:'El host 192.168.1.10/24 hace ping a 8.8.8.8. ¿De qué IP busca la MAC?',o:['8.8.8.8','192.168.1.255','De su puerta de enlace','De su propio servidor DNS'],a:2,e:'El destino es remoto, así que la trama va a la <b>puerta de enlace</b>.'},
+ {q:'¿Qué comando muestra la tabla ARP en Windows?',o:['ipconfig /all','arp -a','show ip arp','netstat -r'],a:1,e:'<code>arp -a</code> en Windows; <code>show ip arp</code> en el router.'},
+ {q:'¿Qué utiliza IPv6 en lugar de ARP?',o:['DHCPv6','Neighbor Discovery (ICMPv6)','RARP','DNS'],a:1,e:'IPv6 usa <b>Neighbor Discovery</b> con mensajes NS/NA de ICMPv6.'},
+ {q:'¿Qué EtherType identifica una trama ARP?',o:['0x0800','0x86DD','0x0806','0x8100'],a:2,e:'<b>0x0806</b> = ARP; 0x0800 = IPv4; 0x86DD = IPv6.'}
+],
+t3a:[
+ {q:'PC-A hizo ping a PC-B hace unos segundos. Ahora PC-B hace ping a PC-A. ¿PC-B necesita enviar una solicitud ARP?',o:['Sí, siempre se necesita','No, porque PC-B aprendió la MAC de PC-A al recibir su solicitud ARP','No, porque el switch le avisa','Sí, porque la respuesta fue unicast'],a:1,e:'Quien recibe una solicitud ARP dirigida a él <b>agrega al emisor</b> a su tabla. Compruébalo en el simulador.'},
+ {q:'PC-A hace ping al servidor remoto 172.16.5.100. En la trama que sale de PC-A, ¿cuál es la MAC de destino?',o:['La MAC del servidor','FF-FF-FF-FF-FF-FF','La MAC de la interfaz G0/0/0 de R1','La MAC de PC-A'],a:2,e:'La MAC destino es la del router (siguiente salto), pero la <b>IP destino sigue siendo 172.16.5.100</b>.'},
+ {q:'PC-C recibe una solicitud ARP que pregunta por 192.168.1.20. ¿Qué hace PC-C?',o:['Responde con su MAC','La reenvía al router','La descarta porque la IP no es suya','Actualiza su tabla con la MAC de 192.168.1.20'],a:2,e:'Solo responde el dueño de la IP; los demás la <b>descartan</b>.'},
+ {q:'Al hacer el primer ping desde un router Cisco a un host de su LAN aparece «.!!!!». ¿Por qué falló el primer eco?',o:['El cable está dañado','Mientras se resolvía ARP, el primer paquete se descartó','El host tiene el firewall activo','El TTL era muy bajo'],a:1,e:'El primer paquete se pierde mientras el router espera la respuesta ARP; los siguientes ya usan la MAC aprendida.'}
+],
+t4:[
+ {q:'El prompt <code>R1(config-if)#</code> indica que estás en el modo de…',o:['EXEC privilegiado','Configuración global','Configuración de interfaz','Configuración de línea'],a:2,e:'<code>(config-if)</code> = configuración de <b>interfaz</b>.'},
+ {q:'¿Qué comando lleva de <code>R1&gt;</code> a <code>R1#</code>?',o:['configure terminal','enable','login','privilege'],a:1,e:'<code>enable</code> entra a EXEC privilegiado; <code>disable</code> regresa.'},
+ {q:'Si están configuradas <code>enable password</code> y <code>enable secret</code>, ¿cuál se usa?',o:['enable password','enable secret','La que se configuró al último','Ambas, una después de la otra'],a:1,e:'<b>enable secret</b> siempre tiene prioridad y se guarda con un hash fuerte.'},
+ {q:'<code>show ip interface brief</code> muestra «administratively down». ¿Qué falta?',o:['Un cable','El comando no shutdown','La máscara','Guardar la configuración'],a:1,e:'Las interfaces del router están apagadas por defecto: se activan con <b>no shutdown</b>.'},
+ {q:'¿Qué comando guarda la configuración para que sobreviva a un reinicio?',o:['copy startup-config running-config','save config','copy running-config startup-config','write terminal'],a:2,e:'Copia la configuración de la RAM a la <b>NVRAM</b>. <code>write memory</code> hace lo mismo.'},
+ {q:'¿Cuál de estos NO es un requisito para habilitar SSH?',o:['ip domain-name','crypto key generate rsa','Un usuario local o AAA','service password-encryption'],a:3,e:'<code>service password-encryption</code> es buena práctica, pero no es requisito de SSH.'}
+],
+t5:[
+ {q:'¿Cuál es la dirección de red de 192.168.10.75/26?',o:['192.168.10.0','192.168.10.64','192.168.10.75','192.168.10.127'],a:1,e:'/26 → incremento 64 → bloques 0, <b>64</b>, 128, 192. 75 está en el bloque 64.'},
+ {q:'¿Cuántos hosts utilizables tiene una subred /27?',o:['32','30','62','14'],a:1,e:'5 bits de host → 2⁵ − 2 = <b>30</b>.'},
+ {q:'¿Cuál de estas direcciones es privada?',o:['172.32.1.1','192.169.1.1','172.20.5.4','11.0.0.1'],a:2,e:'172.16.0.0/12 abarca de 172.16 a 172.31, así que <b>172.20.5.4</b> es privada.'},
+ {q:'¿Qué máscara corresponde a /20?',o:['255.255.240.0','255.255.248.0','255.255.255.240','255.240.0.0'],a:0,e:'/20 = 8 + 8 + 4 → tercer octeto 11110000 = <b>240</b>.'},
+ {q:'¿Cuál es el broadcast de 10.10.12.0/22?',o:['10.10.12.255','10.10.15.255','10.10.13.255','10.10.255.255'],a:1,e:'/22 → incremento 4 en el tercer octeto: 12 a 15 → <b>10.10.15.255</b>.'},
+ {q:'Una PC tiene la IP 169.254.33.10. ¿Qué indica?',o:['Está en una red pública','No obtuvo respuesta del servidor DHCP (APIPA)','Es una dirección multicast','Está bien configurada de forma estática'],a:1,e:'169.254.0.0/16 se autoasigna cuando <b>no hay respuesta de DHCP</b>.'},
+ {q:'¿Cuántos bits hay que pedir prestados para obtener al menos 6 subredes?',o:['2','3','4','6'],a:1,e:'2² = 4 no alcanza; <b>2³ = 8</b> ≥ 6.'}
+]};
+var FINAL_POOL=[
+ {q:'¿Qué organismo publica los estándares RFC de Internet?',o:['IEEE','IETF','ISO','LACNIC'],a:1,e:'El <b>IETF</b> publica los RFC (IPv4, IPv6, ARP, ICMP…).'},
+ {q:'¿Qué campo de IPv6 equivale al TTL de IPv4?',o:['Clase de tráfico','Etiqueta de flujo','Límite de saltos','Siguiente encabezado'],a:2,e:'<b>Límite de saltos</b> (Hop Limit).'},
+ {q:'En IPv6, ¿quién puede fragmentar un paquete?',o:['Cualquier router del camino','Solo el host de origen','Solo el router de borde','Nadie: IPv6 no admite fragmentación'],a:1,e:'Los routers IPv6 no fragmentan: solo el <b>origen</b>, con un encabezado de extensión.'},
+ {q:'¿Qué puerto se usa para la configuración inicial de un router sin red?',o:['AUX','Consola','GigabitEthernet','Serial'],a:1,e:'El puerto de <b>consola</b> no requiere configuración de red.'},
+ {q:'¿Cuál es la configuración típica de la terminal para la consola?',o:['115200 7E1','9600 8N1 sin control de flujo','4800 8N2','9600 7O1 con RTS/CTS'],a:1,e:'<b>9600 bps, 8 bits, sin paridad, 1 bit de parada</b>, sin control de flujo.'},
+ {q:'Un host conoce la IP de un equipo de su red, pero no su MAC. ¿Qué envía?',o:['Un ping','Una solicitud ARP broadcast','Una solicitud DNS','Un mensaje DHCP Discover'],a:1,e:'<b>ARP Request</b> a FF-FF-FF-FF-FF-FF.'},
+ {q:'Si 172.16.0.0/16 se divide en subredes /24, ¿cuántas subredes resultan?',o:['16','128','256','254'],a:2,e:'Se piden 8 bits → 2⁸ = <b>256</b>.'},
+ {q:'¿Qué prefijo es el más eficiente para un enlace punto a punto entre dos routers (en el temario CCNA)?',o:['/24','/28','/30','/32'],a:2,e:'<b>/30</b> deja exactamente 2 hosts utilizables.'},
+ {q:'¿Cuál es el último host utilizable de 192.168.1.128/25?',o:['192.168.1.255','192.168.1.254','192.168.1.191','192.168.1.129'],a:1,e:'Broadcast .255 → último host <b>.254</b>.'},
+ {q:'¿Qué comando muestra rápidamente la IP y el estado de todas las interfaces?',o:['show running-config','show interfaces status','show ip interface brief','show version'],a:2,e:'<b>show ip interface brief</b>.'},
+ {q:'¿Con qué prefijo comienzan las direcciones IPv6 de enlace local?',o:['2001::/16','fe80::/10','ff02::/16','fc00::/7'],a:1,e:'<b>fe80::/10</b>.'},
+ {q:'¿Cuántos bits tiene una dirección MAC?',o:['32','48','64','128'],a:1,e:'<b>48 bits</b>, escritos como 12 dígitos hexadecimales.'},
+ {q:'¿En qué modo se ejecuta el comando <code>hostname</code>?',o:['EXEC de usuario','EXEC privilegiado','Configuración global','Configuración de interfaz'],a:2,e:'<b>Configuración global</b>: <code>R1(config)#</code>.'},
+ {q:'¿Qué ocurre si reinicias el router sin guardar la configuración?',o:['No pasa nada','Se pierden los cambios porque estaban solo en RAM','Se borra el IOS','Se guarda automáticamente'],a:1,e:'La running-config vive en RAM, que es volátil.'},
+ {q:'¿Qué tabla consulta un router para decidir por qué interfaz reenviar un paquete?',o:['Tabla ARP','Tabla de direcciones MAC','Tabla de enrutamiento','Tabla DNS'],a:2,e:'La <b>tabla de enrutamiento</b>, aplicando la coincidencia más larga.'},
+ {q:'¿Cuál es la máscara de 255.255.255.224 en notación de prefijo?',o:['/26','/27','/28','/29'],a:1,e:'224 = 11100000 → 24 + 3 = <b>/27</b>.'},
+ {q:'¿Por qué conviene segmentar una red grande en subredes?',o:['Para aumentar los broadcasts','Para reducir los dominios de difusión y mejorar el rendimiento y la seguridad','Porque IPv4 lo exige','Para eliminar los routers'],a:1,e:'Cada subred es un dominio de difusión más pequeño.'},
+ {q:'¿Qué comando habilita el reenvío de paquetes IPv6 en un router Cisco?',o:['ipv6 enable','ipv6 unicast-routing','ip routing ipv6','ipv6 address autoconfig'],a:1,e:'<b>ipv6 unicast-routing</b> (modo de configuración global).'},
+ {q:'¿Cuál es la puerta de enlace correcta de una PC con IP 192.168.20.10/24 en el escenario del tema 4?',o:['192.168.10.1','192.168.20.1','192.168.20.255','192.168.20.0'],a:1,e:'La IP de la interfaz del router en <b>su misma LAN</b>: 192.168.20.1.'},
+ {q:'¿Qué tipo de memoria del router contiene el POST y el bootstrap?',o:['RAM','NVRAM','ROM','Flash'],a:2,e:'La <b>ROM</b>.'}
+];
+function renderQuiz(el,qs){
+  var name=el.id;el.innerHTML='';
+  qs.forEach(function(q,i){var d=document.createElement('div');d.className='q';
+    var h='<p class="qt"><b>'+(i+1)+'.</b> '+q.q+'</p>';
+    q.o.forEach(function(o,j){h+='<label class="opt"><input type="radio" name="'+name+'-'+i+'" value="'+j+'"><span>'+o+'</span></label>';});
+    h+='<div class="exp" hidden></div>';d.innerHTML=h;el.appendChild(d);});
+  var bar=document.createElement('div');bar.className='row';
+  bar.innerHTML='<button class="btn">Revisar respuestas</button><button class="btn sec">Reintentar</button><span class="score"></span>';
+  el.appendChild(bar);
+  var bts=bar.querySelectorAll('button'),sc=bar.querySelector('.score');
+  bts[0].addEventListener('click',function(){var ok=0;
+    $$('.q',el).forEach(function(d,i){var q=qs[i];var sel=d.querySelector('input:checked');var labs=d.querySelectorAll('label.opt');
+      labs.forEach(function(l){l.classList.remove('c','w');});labs[q.a].classList.add('c');
+      if(sel&&+sel.value===q.a)ok++;else if(sel)labs[+sel.value].classList.add('w');
+      var ex=d.querySelector('.exp');ex.hidden=false;ex.innerHTML=(sel&&+sel.value===q.a?'<span class="ok">✔ Correcto.</span> ':'<span class="bad">✘ '+(sel?'Incorrecto.':'Sin responder.')+'</span> ')+q.e;});
+    var pct=Math.round(ok*100/qs.length);sc.innerHTML='Resultado: '+ok+' / '+qs.length+' ('+pct+'%) '+(pct>=80?'🎉':pct>=60?'👍':'📚 Repasa el tema');});
+  bts[1].addEventListener('click',function(){renderQuiz(el,qs);});
+}
+['t1','t2','t3','t3a','t4','t5'].forEach(function(k){var el=$('[data-quiz="'+k+'"]');if(el)renderQuiz(el,QZ[k]);});
+function newFinal(){var sel=shuffle(FINAL_POOL.concat(QZ.t1,QZ.t2,QZ.t3,QZ.t4,QZ.t5)).slice(0,15).map(function(q){
+  var idx=shuffle(q.o.map(function(_,i){return i;}));return {q:q.q,o:idx.map(function(i){return q.o[i];}),a:idx.indexOf(q.a),e:q.e};});
+  renderQuiz($('#q-final'),sel);}
+$('#final-new').addEventListener('click',newFinal);newFinal();
+
+/* ================= TEMA 1: DECODIFICADOR ================= */
+function cks(b){var s=0;for(var i=0;i<b.length;i+=2){s+=(b[i]<<8)+(b[i+1]||0);}while(s>>>16)s=(s&0xffff)+(s>>>16);return (~s)&0xffff;}
+function buildV4(o){var b=[];for(var i=0;i<20;i++)b.push(0);b[0]=0x45;b[1]=((o.dscp||0)<<2)|(o.ecn||0);b[2]=o.total>>8;b[3]=o.total&255;b[4]=o.id>>8;b[5]=o.id&255;
+  var fl=(o.df?2:0)|(o.mf?1:0);b[6]=(fl<<5)|((o.off>>8)&31);b[7]=o.off&255;b[8]=o.ttl;b[9]=o.proto;
+  [ipToInt(o.src),ipToInt(o.dst)].forEach(function(n,k){for(var j=0;j<4;j++)b[12+k*4+j]=(n>>>(24-8*j))&255;});
+  var c=cks(b);b[10]=c>>8;b[11]=c&255;return b;}
+function buildV6(o){var b=[];for(var i=0;i<40;i++)b.push(0);b[0]=0x60|(o.tc>>4);b[1]=((o.tc&15)<<4)|((o.flow>>16)&15);b[2]=(o.flow>>8)&255;b[3]=o.flow&255;b[4]=o.plen>>8;b[5]=o.plen&255;b[6]=o.nh;b[7]=o.hop;
+  [expand6(o.src),expand6(o.dst)].forEach(function(h,k){h.forEach(function(x,j){var v=parseInt(x,16);b[8+k*16+j*2]=v>>8;b[9+k*16+j*2]=v&255;});});return b;}
+function hexStr(b){var out=[];for(var i=0;i<b.length;i++){out.push(b[i].toString(16).padStart(2,'0'));}var lines=[];for(var j=0;j<out.length;j+=8)lines.push(out.slice(j,j+8).join(' '));return lines.join('\n');}
+function parseHex(s){var c=s.replace(/0x/gi,'').replace(/[^0-9a-f]/gi,'');if(!c.length||c.length%2)return null;var b=[];for(var i=0;i<c.length;i+=2)b.push(parseInt(c.substr(i,2),16));return b;}
+var PROTO={0:'Hop-by-Hop (ext. IPv6)',1:'ICMP',2:'IGMP',6:'TCP',17:'UDP',41:'IPv6 encapsulado',43:'Routing (ext. IPv6)',44:'Fragment (ext. IPv6)',47:'GRE',50:'ESP (IPsec)',58:'ICMPv6',88:'EIGRP',89:'OSPF',59:'Sin siguiente encabezado'};
+var DSCP={0:'Predeterminado (máximo esfuerzo)',46:'EF – tráfico de voz',34:'AF41 – videoconferencia',26:'AF31',8:'CS1 – baja prioridad',48:'CS6 – control de red',24:'CS3 – señalización'};
+var EX=[
+ '45 00 00 3c 1c 46 40 00 40 06 b1 e6 ac 10 0a 63 ac 10 0a 0c',
+ hexStr(buildV4({dscp:0,total:60,id:0xa6f2,df:0,off:0,ttl:128,proto:1,src:'192.168.1.10',dst:'8.8.8.8'})),
+ hexStr(buildV4({dscp:46,total:200,id:0x0000,df:1,off:0,ttl:64,proto:17,src:'10.10.20.5',dst:'10.10.30.8'})),
+ hexStr(buildV4({dscp:0,total:1500,id:0x7b2a,df:0,mf:1,off:0,ttl:64,proto:17,src:'192.168.50.20',dst:'172.16.1.5'})),
+ hexStr(buildV6({tc:0,flow:0,plen:32,nh:58,hop:255,src:'fe80::1',dst:'ff02::1'})),
+ hexStr(buildV6({tc:0,flow:0x12345,plen:40,nh:6,hop:64,src:'2001:db8:acad:1::10',dst:'2001:db8:acad:2::20'}))];
+$$('[data-ex]').forEach(function(b){b.addEventListener('click',function(){$('#dec-in').value=EX[+b.getAttribute('data-ex')];decode();});});
+function ttlHint(t){if(t<=64)return ' (inicial probable 64: Linux/macOS; ha pasado por '+(64-t)+' router(s))';if(t<=128)return ' (inicial probable 128: Windows; ha pasado por '+(128-t)+' router(s))';return ' (inicial probable 255: equipo de red; ha pasado por '+(255-t)+' router(s))';}
+function row(c,bits,hex,bin,txt){return '<tr><td><b>'+c+'</b></td><td>'+bits+'</td><td><code>'+hex+'</code></td><td><code>'+bin+'</code></td><td>'+txt+'</td></tr>';}
+function decV4(b){if(b.length<20)return '<p class="bad">Un encabezado IPv4 necesita al menos 20 bytes (recibí '+b.length+').</p>';
+  var ver=b[0]>>4,ihl=b[0]&15,dscp=b[1]>>2,ecn=b[1]&3,tot=(b[2]<<8)|b[3],id=(b[4]<<8)|b[5],fl=b[6]>>5,df=(b[6]>>6)&1,mf=(b[6]>>5)&1,off=((b[6]&31)<<8)|b[7],ttl=b[8],pr=b[9],ck=(b[10]<<8)|b[11];
+  var hl=ihl*4,h=b.slice(0,Math.min(hl,b.length));var z=h.slice();z[10]=0;z[11]=0;var calc=cks(z);
+  var src=(b[12]<<24|b[13]<<16|b[14]<<8|b[15])>>>0,dst=(b[16]<<24|b[17]<<16|b[18]<<8|b[19])>>>0;
+  var H=function(n,d){return '0x'+n.toString(16).padStart(d,'0');};
+  var t='<div class="tw"><table class="t"><tr><th>Campo</th><th>Bits</th><th>Hex</th><th>Binario</th><th>Interpretación</th></tr>';
+  t+=row('Versión',4,H(ver,1),toBin(ver,4),'IPv'+ver);
+  t+=row('IHL',4,H(ihl,1),toBin(ihl,4),ihl+' × 4 = <b>'+hl+' bytes</b>'+(ihl>5?' (incluye opciones)':' (sin opciones)'));
+  t+=row('DSCP',6,H(dscp,2),toBin(dscp,6),dscp+' → '+(DSCP[dscp]||'valor DSCP '+dscp));
+  t+=row('ECN',2,H(ecn,1),toBin(ecn,2),ecn?'Capaz de ECN / congestión ('+ecn+')':'Sin ECN');
+  t+=row('Longitud total',16,H(tot,4),toBin(tot,16),'<b>'+tot+' bytes</b> (encabezado '+hl+' + datos '+(tot-hl)+')');
+  t+=row('Identificación',16,H(id,4),toBin(id,16),id+' → agrupa los fragmentos de un mismo paquete');
+  t+=row('Flags',3,H(fl,1),toBin(fl,3),'Reservado=0 · <b>DF='+df+'</b>'+(df?' (no fragmentar)':'')+' · <b>MF='+mf+'</b>'+(mf?' (vienen más fragmentos)':''));
+  t+=row('Desplazamiento',13,H(off,4),toBin(off,13),off+' × 8 = '+(off*8)+' bytes'+((off===0&&!mf)?' → paquete <b>no fragmentado</b>':(off===0?' → <b>primer fragmento</b>':' → fragmento intermedio/final')));
+  t+=row('TTL',8,H(ttl,2),toBin(ttl,8),'<b>'+ttl+'</b>'+ttlHint(ttl));
+  t+=row('Protocolo',8,H(pr,2),toBin(pr,8),pr+' → <b>'+(PROTO[pr]||'desconocido')+'</b>');
+  t+=row('Checksum',16,H(ck,4),toBin(ck,16),ck===calc?'<span class="ok">✔ Correcto</span>':'<span class="bad">✘ Incorrecto: debería ser '+H(calc,4)+'</span>');
+  t+=row('IP origen',32,H(src,8),binDot(src),'<b>'+intToIp(src)+'</b> · '+ipKind(src));
+  t+=row('IP destino',32,H(dst,8),binDot(dst),'<b>'+intToIp(dst)+'</b> · '+ipKind(dst));
+  t+='</table></div>';if(ver!==4)t='<p class="bad">El primer nibble no es 4.</p>'+t;return t;}
+function decV6(b){if(b.length<40)return '<p class="bad">Un encabezado IPv6 mide 40 bytes (recibí '+b.length+').</p>';
+  var tc=((b[0]&15)<<4)|(b[1]>>4),fw=((b[1]&15)<<16)|(b[2]<<8)|b[3],pl=(b[4]<<8)|b[5],nh=b[6],hp=b[7];
+  var adr=function(o){var h=[];for(var i=0;i<8;i++)h.push(((b[o+i*2]<<8)|b[o+i*2+1]).toString(16).padStart(4,'0'));return h;};
+  var s=adr(8),d=adr(24);var H=function(n,dg){return '0x'+n.toString(16).padStart(dg,'0');};
+  var t='<div class="tw"><table class="t"><tr><th>Campo</th><th>Bits</th><th>Hex</th><th>Binario</th><th>Interpretación</th></tr>';
+  t+=row('Versión',4,'0x6','0110','IPv6');
+  t+=row('Clase de tráfico',8,H(tc,2),toBin(tc,8),'DSCP '+(tc>>2)+' → '+(DSCP[tc>>2]||'valor '+(tc>>2)));
+  t+=row('Etiqueta de flujo',20,H(fw,5),toBin(fw,20),fw?'Flujo '+fw+' (identifica paquetes del mismo flujo)':'0 → sin etiquetar');
+  t+=row('Longitud de carga útil',16,H(pl,4),toBin(pl,16),'<b>'+pl+' bytes</b> después del encabezado (paquete total: '+(pl+40)+' bytes)');
+  t+=row('Siguiente encabezado',8,H(nh,2),toBin(nh,8),nh+' → <b>'+(PROTO[nh]||'desconocido')+'</b>');
+  t+=row('Límite de saltos',8,H(hp,2),toBin(hp,8),'<b>'+hp+'</b>'+(hp===255?' (típico de mensajes ND/locales)':''));
+  t+=row('Origen',128,'…',s.join(':'),'<b>'+compress6(s)+'</b> · '+kind6(s));
+  t+=row('Destino',128,'…',d.join(':'),'<b>'+compress6(d)+'</b> · '+kind6(d));
+  return t+'</table></div>';}
+function decode(){var b=parseHex($('#dec-in').value),o=$('#dec-out');if(!b){o.innerHTML='<p class="bad">Escribe bytes en hexadecimal (pares de dígitos 0‑9, a‑f).</p>';return;}
+  var v=b[0]>>4;o.innerHTML='<p>Primer nibble = <b>'+v+'</b> → '+(v===4?'IPv4':v===6?'IPv6':'versión desconocida')+'. Bytes recibidos: '+b.length+'.</p>'+(v===6?decV6(b):decV4(b));}
+$('#dec-btn').addEventListener('click',decode);
+
+/* Reto */
+var RETO=null;
+function rIp(){return pick([function(){return '192.168.'+rnd(0,254)+'.'+rnd(1,254);},function(){return '10.'+rnd(0,255)+'.'+rnd(0,255)+'.'+rnd(1,254);},function(){return '172.'+rnd(16,31)+'.'+rnd(0,255)+'.'+rnd(1,254);},function(){return pick(['8.8.8.8','1.1.1.1','200.33.146.'+rnd(1,254),'148.204.'+rnd(0,255)+'.'+rnd(1,254)]);}])();}
+function protoSel(id,list){return '<select id="'+id+'"><option value="">—</option>'+list.map(function(p){return '<option value="'+p+'">'+PROTO[p]+' ('+p+')</option>';}).join('')+'</select>';}
+$('#reto-new').addEventListener('click',function(){var tp=$('#reto-tipo').value,f=$('#reto-form');$('#reto-res').innerHTML='';
+  if(tp==='4'){var o={dscp:pick([0,0,0,46,34]),total:rnd(40,1500),id:rnd(0,65535),df:Math.random()<.6?1:0,off:0,ttl:pick([64,128,255])-rnd(0,9),proto:pick([1,6,17,89,88]),src:rIp(),dst:rIp()};
+    RETO={t:4,o:o};$('#reto-hex').textContent=hexStr(buildV4(o));
+    f.innerHTML='<label>TTL (decimal)<input type="text" id="r-ttl"></label><label>Protocolo'+protoSel('r-pr',[1,6,17,88,89])+'</label><label>IP origen<input type="text" id="r-src" class="mono"></label><label>IP destino<input type="text" id="r-dst" class="mono"></label><label>Longitud total (bytes)<input type="text" id="r-len"></label><label>¿Bit DF activado?<select id="r-df"><option value="">—</option><option value="1">Sí</option><option value="0">No</option></select></label>';}
+  else{var p1=pick(['2001:db8:acad:'+rnd(1,99).toString(16)+'::'+rnd(1,255).toString(16),'fe80::'+rnd(1,0xffff).toString(16),'2001:db8:'+rnd(0,0xffff).toString(16)+':'+rnd(0,15)+'::'+rnd(1,0xfff).toString(16)]);
+    var p2=pick(['ff02::1','ff02::2','2001:db8:cafe:'+rnd(1,20)+'::'+rnd(1,99),'2001:db8:acad:'+rnd(1,99).toString(16)+'::1']);
+    var o6={tc:0,flow:rnd(0,1)?rnd(1,0xfffff):0,plen:rnd(8,1400),nh:pick([58,6,17]),hop:pick([64,128,255]),src:p1,dst:p2};
+    RETO={t:6,o:o6};$('#reto-hex').textContent=hexStr(buildV6(o6));
+    f.innerHTML='<label>Límite de saltos (decimal)<input type="text" id="r-ttl"></label><label>Siguiente encabezado'+protoSel('r-pr',[6,17,58])+'</label><label>Origen (cualquier notación)<input type="text" id="r-src" class="mono"></label><label>Destino (cualquier notación)<input type="text" id="r-dst" class="mono"></label><label>Longitud de carga útil (bytes)<input type="text" id="r-len"></label>';}
+  $('#reto-check').disabled=false;$('#reto-sol').disabled=false;});
+function mark(el,ok){el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad');return ok;}
+$('#reto-check').addEventListener('click',function(){if(!RETO)return;var o=RETO.o,n=0,tot=0;
+  var chk=function(id,ok){var el=$('#'+id);if(!el)return;tot++;if(mark(el,ok))n++;};
+  chk('r-ttl',+$('#r-ttl').value.trim()===(RETO.t===4?o.ttl:o.hop));
+  chk('r-pr',+$('#r-pr').value===(RETO.t===4?o.proto:o.nh)&&$('#r-pr').value!=='');
+  chk('r-len',+$('#r-len').value.trim()===(RETO.t===4?o.total:o.plen));
+  if(RETO.t===4){chk('r-src',ipToInt($('#r-src').value)===ipToInt(o.src));chk('r-dst',ipToInt($('#r-dst').value)===ipToInt(o.dst));chk('r-df',$('#r-df').value!==''&&+$('#r-df').value===o.df);}
+  else{var eq=function(a,b){var x=expand6(a),y=expand6(b);return !!x&&!!y&&x.join()===y.join();};chk('r-src',eq($('#r-src').value,o.src));chk('r-dst',eq($('#r-dst').value,o.dst));}
+  $('#reto-res').innerHTML='<p class="'+(n===tot?'ok':'bad')+'">'+n+' de '+tot+' correctas.'+(n===tot?' ¡Excelente lectura de encabezados!':' Revisa los campos en rojo.')+'</p>';});
+$('#reto-sol').addEventListener('click',function(){if(!RETO)return;var o=RETO.o;
+  $('#reto-res').innerHTML=RETO.t===4?'<p>TTL = <b>'+o.ttl+'</b> · Protocolo = <b>'+PROTO[o.proto]+' ('+o.proto+')</b> · Origen = <b>'+o.src+'</b> · Destino = <b>'+o.dst+'</b> · Longitud = <b>'+o.total+'</b> · DF = <b>'+(o.df?'Sí':'No')+'</b></p>':'<p>Límite de saltos = <b>'+o.hop+'</b> · Siguiente encabezado = <b>'+PROTO[o.nh]+' ('+o.nh+')</b> · Origen = <b>'+compress6(expand6(o.src))+'</b> · Destino = <b>'+compress6(expand6(o.dst))+'</b> · Carga útil = <b>'+o.plen+'</b></p>';});
+
+/* IPv6 herramienta */
+function v6tool(){var v=$('#v6-in').value,h=expand6(v),o=$('#v6-out');
+  if(!h){o.innerHTML='<p class="bad">Dirección no válida. Revisa que tenga 8 hextetos (o use <code>::</code> una sola vez) y solo dígitos hexadecimales.</p>';return;}
+  o.innerHTML='<div class="tw"><table class="t"><tr><td>Forma completa</td><td class="binv">'+h.join(':')+'</td></tr><tr><td>Regla 1 (sin ceros iniciales)</td><td class="binv">'+noLead6(h)+'</td></tr><tr><td>Regla 2 (forma comprimida)</td><td class="binv"><b>'+compress6(h)+'</b></td></tr><tr><td>Tipo</td><td>'+kind6(h)+'</td></tr><tr><td>Binario</td><td class="binv" style="font-size:.78rem">'+h.map(function(x){return parseInt(x,16).toString(2).padStart(16,'0');}).join(' ')+'</td></tr></table></div>';}
+$('#v6-btn').addEventListener('click',v6tool);
+var V6P=null;
+function genV6(){var h=[];for(var i=0;i<8;i++){var r=Math.random();var x=r<.25?'0000':r<.55?('00'+rnd(1,255).toString(16).padStart(2,'0')):r<.75?('0'+rnd(256,4095).toString(16)):rnd(4096,65535).toString(16);h.push(x.slice(-4).padStart(4,'0'));}
+  var k=Math.random();if(k<.5){h[0]='2001';h[1]='0db8';}else if(k<.7){h[0]='fe80';h[1]=h[2]=h[3]='0000';}
+  var st=rnd(k<.7&&k>=.5?1:2,5),ln=rnd(2,4);for(var j=st;j<Math.min(8,st+ln);j++)h[j]='0000';
+  if(Math.random()<.3){var s2=st+ln+1;if(s2<8)h[s2]='0000';}return h;}
+$('#v6p-new').addEventListener('click',function(){V6P=genV6();var m=$('#v6p-mode').value;$('#v6p-q').textContent=m==='c'?V6P.join(':'):compress6(V6P);$('#v6p-ans').value='';$('#v6p-res').innerHTML='';});
+$('#v6p-check').addEventListener('click',function(){if(!V6P){$('#v6p-res').innerHTML='<p>Primero genera una dirección.</p>';return;}
+  var a=$('#v6p-ans').value.trim().toLowerCase(),m=$('#v6p-mode').value,x=expand6(a),r=$('#v6p-res');
+  if(!x){r.innerHTML='<p class="bad">No es una dirección IPv6 válida. Recuerda: <code>::</code> solo puede aparecer una vez.</p>';return;}
+  if(x.join()!==V6P.join()){r.innerHTML='<p class="bad">✘ No representa la misma dirección. Respuesta: <code>'+(m==='c'?compress6(V6P):V6P.join(':'))+'</code></p>';return;}
+  if(m==='c'){r.innerHTML=a===compress6(V6P)?'<p class="ok">✔ ¡Correcto! Es la forma más comprimida.</p>':'<p class="nota al">≈ Es equivalente, pero no es la forma más comprimida. Recomendada: <code>'+compress6(V6P)+'</code> (quita todos los ceros iniciales y usa <code>::</code> en la secuencia de ceros más larga).</p>';}
+  else{r.innerHTML=a===V6P.join(':')?'<p class="ok">✔ ¡Correcto! 8 hextetos de 4 dígitos.</p>':'<p class="nota al">≈ Es equivalente, pero se pidió la forma completa: <code>'+V6P.join(':')+'</code></p>';}});
+
+/* ================= TEMA 2 ================= */
+var BOOT=[
+ {c:['cpu','rom'],t:'1. POST (Power-On Self-Test)',d:'Al encender, la CPU ejecuta el código de la <b>ROM</b> que revisa el hardware: CPU, memorias e interfaces. Si encuentra fallas, las muestra en la consola.'},
+ {c:['rom','ram'],t:'2. Carga del programa bootstrap',d:'El <b>bootstrap</b> se copia de la ROM a la RAM y se ejecuta. Su trabajo es encontrar el sistema operativo.'},
+ {c:['flash','ram'],t:'3. Localiza y carga el IOS',d:'Normalmente el IOS está en la <b>Flash</b> y se descomprime en la <b>RAM</b>. Si no lo encuentra, puede buscarlo en un servidor TFTP; si tampoco lo encuentra, el router entra en <b>ROMMON</b> (<code>rommon 1 &gt;</code>).'},
+ {c:['nvram','ram'],t:'4. Localiza y carga la configuración',d:'El IOS busca la <b>startup-config</b> en la NVRAM y la copia a la RAM como <b>running-config</b>. Si no existe, muestra el diálogo de configuración inicial: <i>«Would you like to enter the initial configuration dialog? [yes/no]»</i>.'},
+ {c:['ram'],t:'¡Router listo!',d:'Aparece el prompt <code>Router&gt;</code>. Desde ahora los cambios se aplican a la running-config (RAM, volátil) hasta que se guarden con <code>copy running-config startup-config</code>.'}];
+var bi=0;function bootR(){var s=BOOT[bi];$$('#boot-comp div').forEach(function(d){d.classList.toggle('on',s.c.indexOf(d.getAttribute('data-c'))>=0);});
+  $('#boot-text').innerHTML='<b>'+s.t+'</b> <span style="color:var(--gris);font-size:.8rem">('+(bi+1)+'/'+BOOT.length+')</span><br>'+s.d;$('#boot-prev').disabled=bi===0;$('#boot-next').disabled=bi===BOOT.length-1;}
+$('#boot-prev').addEventListener('click',function(){if(bi>0){bi--;bootR();}});$('#boot-next').addEventListener('click',function(){if(bi<BOOT.length-1){bi++;bootR();}});bootR();
+
+var TRIP=[
+ {n:['PC1'],l:[],t:'<b>Inicio.</b> PC1 (192.168.10.10/24) quiere enviar un paquete a PC2 (192.168.20.20). Con un AND determina que PC2 está en <b>otra red</b>, así que enviará la trama a su <b>puerta de enlace</b> (R1, 192.168.10.1). Ya conoce la MAC de R1 gracias a ARP.',f:null},
+ {n:['PC1','R1'],l:['trip-l1'],t:'<b>Salto 1: PC1 → R1.</b> La trama lleva la MAC de PC1 como origen y la MAC de la interfaz G0/0/0 de R1 como destino. Las IP son las del origen y el destino <b>finales</b>.',f:{ms:'AA-AA-AA-00-00-01 (PC1)',md:'11-11-11-00-00-01 (R1 G0/0/0)',is:'192.168.10.10',id:'192.168.20.20',ttl:128,ch:[]}},
+ {n:['R1','R2'],l:['trip-l2'],t:'<b>Salto 2: R1 → R2.</b> R1 desencapsula la trama, consulta su tabla de enrutamiento (192.168.20.0/24 vía R2), resta 1 al TTL y crea una <b>trama nueva</b>. Cambian las MAC; las IP <b>no</b>.',f:{ms:'11-11-11-00-00-02 (R1 G0/0/1)',md:'22-22-22-00-00-01 (R2 G0/0/0)',is:'192.168.10.10',id:'192.168.20.20',ttl:127,ch:['ms','md','ttl']}},
+ {n:['R2','PC2'],l:['trip-l3'],t:'<b>Salto 3: R2 → PC2.</b> PC2 está directamente conectada a R2. R2 obtiene la MAC de PC2 (ARP), resta 1 al TTL y entrega la trama. PC2 ve que la IP destino es la suya y desencapsula el paquete.',f:{ms:'22-22-22-00-00-02 (R2 G0/0/1)',md:'BB-BB-BB-00-00-02 (PC2)',is:'192.168.10.10',id:'192.168.20.20',ttl:126,ch:['ms','md','ttl']}},
+ {n:['PC2'],l:[],t:'<b>Conclusión.</b> Las <b>MAC</b> cambiaron en cada salto porque sirven para llegar <b>al siguiente dispositivo</b>. Las <b>IP</b> se mantuvieron de extremo a extremo porque identifican el origen y el destino finales. El TTL bajó de 128 a 126 (pasó por 2 routers).',f:null}];
+var ti=0;function tripR(){var s=TRIP[ti];['PC1','R1','R2','PC2'].forEach(function(n){$('#trip-n-'+n).classList.toggle('hl',s.n.indexOf(n)>=0);});
+  ['trip-l1','trip-l2','trip-l3'].forEach(function(l){$('#'+l).classList.toggle('act',s.l.indexOf(l)>=0);});
+  $('#trip-text').innerHTML=s.t;var f=s.f;
+  $('#trip-frame').innerHTML=f?'<div class="frame"><div class="l2'+(f.ch.indexOf('md')>=0?' chg':'')+'"><b>MAC destino (capa 2)</b>'+f.md+'</div><div class="l2'+(f.ch.indexOf('ms')>=0?' chg':'')+'"><b>MAC origen (capa 2)</b>'+f.ms+'</div><div class="l3"><b>IP origen (capa 3)</b>'+f.is+'</div><div class="l3"><b>IP destino (capa 3)</b>'+f.id+'</div><div class="l3'+(f.ch.indexOf('ttl')>=0?' chg':'')+'"><b>TTL</b>'+f.ttl+'</div></div>':'';
+  $('#trip-prev').disabled=ti===0;$('#trip-next').disabled=ti===TRIP.length-1;}
+$('#trip-prev').addEventListener('click',function(){if(ti>0){ti--;tripR();}});$('#trip-next').addEventListener('click',function(){if(ti<TRIP.length-1){ti++;tripR();}});tripR();
+
+var DOPTS=['Falta el comando no shutdown','Problema de capa 1: cable desconectado o dañado, o el equipo vecino está apagado','Problema de capa 2: encapsulación distinta, falta de clock rate o keepalives','La interfaz está operativa'];
+var DIAG=[
+ {o:'GigabitEthernet0/0/0   192.168.1.1     YES manual administratively down down',a:0,e:'«administratively down» significa que la interfaz está apagada por configuración. Solución: <code>no shutdown</code>.'},
+ {o:'GigabitEthernet0/0/1   192.168.2.1     YES manual down                  down',a:1,e:'La interfaz está habilitada, pero no detecta señal: revisa el cable, el puerto y que el equipo vecino esté encendido.'},
+ {o:'Serial0/1/0            10.0.0.1        YES manual up                    down',a:2,e:'Hay señal física (capa 1 up), pero el protocolo de enlace no se levanta: revisa la encapsulación (HDLC/PPP) y el <code>clock rate</code> en el extremo DCE.'},
+ {o:'GigabitEthernet0/0/0   192.168.10.1    YES manual up                    up',a:3,e:'up/up: capas 1 y 2 funcionan. Si aun así no hay conectividad, revisa el direccionamiento (capa 3).'}];
+(function(){var c=$('#diag');DIAG.forEach(function(d,i){var div=document.createElement('div');div.className='it';
+  div.innerHTML='<pre>Interface              IP-Address      OK? Method Status                Protocol\n'+d.o+'</pre>'+DOPTS.map(function(o,j){return '<button class="btn sec" data-j="'+j+'">'+o+'</button>';}).join('')+'<div class="res"></div>';
+  $$('button',div).forEach(function(b){b.addEventListener('click',function(){var j=+b.getAttribute('data-j');$('.res',div).innerHTML=(j===d.a?'<span class="ok">✔ Correcto.</span> ':'<span class="bad">✘ No es así.</span> ')+(j===d.a?d.e:'Intenta de nuevo: fíjate en las columnas Status y Protocol.');});});
+  c.appendChild(div);});})();
+
+var ROUTES=[{n:'192.168.10.0',p:24,l:'G0/0/0 (red directamente conectada)'},{n:'192.168.20.0',p:24,l:'G0/0/1 (red directamente conectada)'},{n:'172.16.0.0',p:16,l:'vía 192.168.20.2'},{n:'172.16.8.0',p:22,l:'vía 192.168.10.254'},{n:'0.0.0.0',p:0,l:'vía 192.168.20.254 (ruta predeterminada)'}];
+var LPMD=['172.16.9.40','172.16.12.5','192.168.10.77','8.8.8.8','172.16.11.200','192.168.20.9'];
+function lpm(ip){var n=ipToInt(ip),best=null,m=[];ROUTES.forEach(function(r){if(((n&maskOf(r.p))>>>0)===ipToInt(r.n)){m.push(r);if(!best||r.p>best.p)best=r;}});return {best:best,m:m};}
+(function(){var opts=ROUTES.map(function(r){return r.l;});var h='<div class="tw"><table class="t"><tr><th>Destino</th><th>¿Cómo lo reenvía R1?</th><th></th></tr>';
+  LPMD.forEach(function(d,i){h+='<tr><td><code>'+d+'</code></td><td><select id="lpm-'+i+'"><option value="">— elige —</option>'+opts.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+'</select></td><td id="lpm-r'+i+'"></td></tr>';});
+  $('#lpm').innerHTML=h+'</table></div>';})();
+$('#lpm-check').addEventListener('click',function(){var ok=0;LPMD.forEach(function(d,i){var r=lpm(d),v=$('#lpm-'+i).value,good=v!==''&&ROUTES[+v]===r.best;if(good)ok++;
+  $('#lpm-r'+i).innerHTML=(good?'<span class="ok">✔</span> ':'<span class="bad">✘</span> ')+'<small>Coincide con: '+r.m.map(function(x){return x.n+'/'+x.p;}).join(', ')+' → gana <b>/'+r.best.p+'</b></small>';});
+  $('#lpm-res').innerHTML='<p class="'+(ok===LPMD.length?'ok':'bad')+'">'+ok+' de '+LPMD.length+' correctas.</p>';});
+
+/* ================= TEMA 3: SIMULADOR ARP ================= */
+var AN={A:{n:'PC-A',ip:'192.168.1.10',mac:'00-1A-2B-00-00-0A'},B:{n:'PC-B',ip:'192.168.1.20',mac:'00-1A-2B-00-00-0B'},C:{n:'PC-C',ip:'192.168.1.30',mac:'00-1A-2B-00-00-0C'},R:{n:'R1 (G0/0/0)',ip:'192.168.1.1',mac:'00-D0-BA-11-22-33'}};
+var SRV='172.16.5.100',AC={A:{},B:{},C:{},R:{}},AS=[],AI=0,ANEW=null;
+function arpNet(ip){return intToIp((ipToInt(ip)&maskOf(24))>>>0);}
+function arpPlan(s,d){var S=AN[s],rem=d==='S',dIP=rem?SRV:AN[d].ip,tk=rem?'R':d,T=AN[tk],st=[];
+  st.push({hl:[s],t:'<b>'+S.n+'</b> quiere hacer ping a <b>'+dIP+'</b>. Aplica un AND con su máscara: '+dIP+' AND 255.255.255.0 = <b>'+arpNet(dIP)+'</b>. '+(rem?'Es <b>diferente</b> de su red (192.168.1.0): el destino es <b>remoto</b>. La trama debe ir a la <b>puerta de enlace 192.168.1.1</b>, así que necesita la MAC del router.':'Es <b>su misma red</b>: entrega local. Necesita la MAC de '+dIP+'.')});
+  var hit=AC[s][T.ip];
+  if(hit){st.push({hl:[s],t:'Busca <b>'+T.ip+'</b> en su tabla ARP: <span class="ok">¡encontrada!</span> → '+hit+'. <b>No necesita enviar ARP.</b>'});}
+  else{
+   st.push({hl:[s],t:'Busca <b>'+T.ip+'</b> en su tabla ARP: <span class="bad">no hay entrada</span>. Debe enviar una solicitud ARP.'});
+   var all=['A','B','C','R'],oth=all.filter(function(k){return k!==s&&k!==tk;});
+   st.push({hl:[s],rx:all.filter(function(k){return k!==s;}),l:all,t:'<b>'+S.n+'</b> envía una <b>solicitud ARP en broadcast</b>: «¿Quién tiene '+T.ip+'? Responde a '+S.ip+'». El switch la reenvía por <b>todos</b> sus puertos, excepto por el que llegó.',f:{tipo:'ARP Request',ed:'FF-FF-FF-FF-FF-FF',es:S.mac,et:'0x0806 (ARP)',op:'1 (Request)',sm:S.mac,si:S.ip,tm:'00-00-00-00-00-00',ti:T.ip}});
+   st.push({hl:[tk],drop:oth,t:'Todos reciben la trama. '+oth.map(function(k){return AN[k].n;}).join(', ')+' comparan la IP buscada con la suya: no coincide, así que la <b>descartan</b>. <b>'+T.n+'</b> reconoce su IP y <b>agrega a '+S.n+' ('+S.ip+' → '+S.mac+') a su tabla ARP</b>.',ap:function(){AC[tk][S.ip]=S.mac;ANEW=tk+S.ip;}});
+   st.push({hl:[tk],rx:[s],l:[tk,s],t:'<b>'+T.n+'</b> envía una <b>respuesta ARP unicast</b> directamente a '+S.n+': «'+T.ip+' está en '+T.mac+'».',f:{tipo:'ARP Reply',ed:S.mac,es:T.mac,et:'0x0806 (ARP)',op:'2 (Reply)',sm:T.mac,si:T.ip,tm:S.mac,ti:S.ip}});
+   st.push({hl:[s],t:'<b>'+S.n+'</b> guarda la entrada <b>'+T.ip+' → '+T.mac+'</b> en su tabla ARP.',ap:function(){AC[s][T.ip]=T.mac;ANEW=s+T.ip;}});
+  }
+  st.push({hl:[s],rx:[tk],l:[s,tk],t:rem?'Ahora <b>'+S.n+'</b> envía el ping. Observa: la <b>MAC destino es la del router</b> ('+T.mac+'), pero la <b>IP destino sigue siendo '+dIP+'</b>.':'Ahora <b>'+S.n+'</b> encapsula el ping con la MAC destino '+T.mac+'. El switch lo entrega <b>solo</b> por el puerto de '+T.n+'.',f:{tipo:'ICMP Echo Request (ping)',ed:T.mac,es:S.mac,et:'0x0800 (IPv4)',ipS:S.ip,ipD:dIP}});
+  if(rem)st.push({hl:['R'],rx:['S'],l:['S'],t:'R1 desencapsula la trama, consulta su <b>tabla de enrutamiento</b> y reenvía el paquete hacia 172.16.5.100 en una <b>trama nueva</b>. En esa otra red, R1 hará su propio proceso ARP si lo necesita. ✔ Fin.'});
+  else st.push({hl:[tk],t:'<b>'+T.n+'</b> recibe el ping y responde con un <i>Echo Reply</i>. Como ya conoce la MAC de '+S.n+' (la aprendió en la solicitud), <b>no necesita hacer ARP</b>. ✔ Fin. Prueba a repetir el mismo ping.'});
+  return st;}
+function arpTables(){var h='';['A','B','C','R'].forEach(function(k){var e=AC[k],ks=Object.keys(e);
+  h+='<div class="tb"><h5>'+AN[k].n+' · '+AN[k].ip+'</h5>'+(ks.length?ks.map(function(ip){return '<div class="e'+(ANEW===k+ip?' new':'')+'">'+ip.padEnd(14,' ')+' '+e[ip]+'</div>';}).join(''):'<div class="e" style="color:#999">(vacía)</div>')+'</div>';});
+  $('#arp-tables').innerHTML=h;}
+function arpRender(){var s=AS[AI];['SW','A','B','C','R','S'].forEach(function(k){var n=$('#arp-n-'+k);n.classList.remove('hl','rx','drop');if(!s)return;if(s.hl&&s.hl.indexOf(k)>=0)n.classList.add('hl');if(s.rx&&s.rx.indexOf(k)>=0)n.classList.add('rx');if(s.drop&&s.drop.indexOf(k)>=0)n.classList.add('drop');});
+  ['A','B','C','R','S'].forEach(function(k){$('#arp-l-'+k).classList.toggle('act',!!(s&&s.l&&s.l.indexOf(k)>=0));});
+  if(!s)return;$('#arp-step').innerHTML='<b>Paso '+(AI+1)+' de '+AS.length+'.</b> '+s.t;
+  var f=s.f;if(f){var h='<div class="frame"><div class="l2"><b>Tipo</b>'+f.tipo+'</div><div class="l2"><b>MAC destino</b>'+f.ed+'</div><div class="l2"><b>MAC origen</b>'+f.es+'</div><div class="l2"><b>EtherType</b>'+f.et+'</div>';
+    if(f.op)h+='<div class="l3"><b>Operación ARP</b>'+f.op+'</div><div class="l3"><b>MAC emisor</b>'+f.sm+'</div><div class="l3"><b>IP emisor</b>'+f.si+'</div><div class="l3"><b>MAC destino (ARP)</b>'+f.tm+'</div><div class="l3"><b>IP destino (ARP)</b>'+f.ti+'</div>';
+    else h+='<div class="l3"><b>IP origen</b>'+f.ipS+'</div><div class="l3 chg"><b>IP destino</b>'+f.ipD+'</div>';
+    $('#arp-frame').innerHTML=h+'</div>';}else $('#arp-frame').innerHTML='';
+  arpTables();$('#arp-next').disabled=AI>=AS.length-1;}
+$('#arp-start').addEventListener('click',function(){var s=$('#arp-src').value,d=$('#arp-dst').value;if(s===d){$('#arp-step').innerHTML='<span class="bad">El origen y el destino deben ser distintos.</span>';return;}
+  ANEW=null;AS=arpPlan(s,d);AI=0;if(AS[0].ap)AS[0].ap();arpRender();});
+$('#arp-next').addEventListener('click',function(){if(AI<AS.length-1){AI++;ANEW=null;if(AS[AI].ap)AS[AI].ap();arpRender();}});
+$('#arp-clear').addEventListener('click',function(){AC={A:{},B:{},C:{},R:{}};ANEW=null;arpTables();$('#arp-step').innerHTML='Tablas ARP borradas (equivale a <code>arp -d *</code> en cada PC y <code>clear arp-cache</code> en el router).';});
+arpTables();
+
+/* ================= TEMA 4: SIMULADOR CLI ================= */
+var CLI=(function(){
+ var out=$('#cli-out'),inp=$('#cli-in'),prEl=$('#cli-prompt');
+ var IFD={'GigabitEthernet0/0/0':{mac:'00d0.9711.a001',ll:'FE80::2D0:97FF:FE11:A001',cable:true},'GigabitEthernet0/0/1':{mac:'00d0.9711.a002',ll:'FE80::2D0:97FF:FE11:A002',cable:true},'Serial0/1/0':{mac:null,ll:'FE80::2D0:97FF:FE11:A003',cable:false}};
+ var HOSTS={'192.168.10.10':'0060.2f84.4ab6','192.168.20.10':'0001.6337.12c1'};
+ var XL='dsfd;kfoA,.iyewrkldJKDHSUBsgvca69834ncxv9873254k;fg87';
+ var R,SU,mode,cur,pend,hist=[],hp=0,arp,flags,dirty,t0=Date.now();
+ function fresh(){var ifs={};Object.keys(IFD).forEach(function(k){ifs[k]={ip:null,mask:null,desc:null,shut:true,v6:[],ll:null,clock:null};});
+  return {hostname:'Router',secret:null,epass:null,enc:false,minlen:0,banner:null,con:{pass:null,login:false,local:false,sync:false,tmo:null},vty:{pass:null,login:false,local:false,tin:null,tmo:null},domain:null,lookup:true,rsa:0,users:{},sshv2:false,v6r:false,ifs:ifs,routes:[]};}
+ function clone(o){return JSON.parse(JSON.stringify(o));}
+ function hsh(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+ function t7(p){var sd=hsh(p)%16,o=String(sd).padStart(2,'0');for(var i=0;i<p.length;i++)o+=(p.charCodeAt(i)^XL.charCodeAt((sd+i)%XL.length)).toString(16).toUpperCase().padStart(2,'0');return o;}
+ function md5f(p){var cs='./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',h=hsh(p),o='$1$';for(var i=0;i<26;i++){h=Math.imul(h^(h>>>13),1103515245)+12345>>>0;o+=cs[h%64];if(i===3)o+='$';}return o;}
+ function pw(p,c){return (c||R).enc?'7 '+t7(p):p;}
+ function prompt(){var h=R.hostname;return h+({user:'>',priv:'#',config:'(config)#',if:'(config-if)#',line:'(config-line)#'}[mode]);}
+ function print(t,c){var s=document.createElement('span');if(c)s.className=c;s.textContent=t+'\n';out.appendChild(s);out.scrollTop=out.scrollHeight;}
+ function setP(){if(pend){prEl.textContent=pend.p;inp.type=pend.mask?'password':'text';}else{prEl.textContent=prompt()+' ';inp.type='text';}}
+ function ifUp(k,c){c=c||R;var f=c.ifs[k];return !f.shut&&IFD[k].cable;}
+ function normIf(t){var m=t.match(/^(g|gi|gig|giga|gigabit|gigabitethernet)(\d+\/\d+\/\d+)$/i);if(m)return 'GigabitEthernet'+m[2];m=t.match(/^(s|se|ser|seri|seria|serial)(\d+\/\d+\/\d+)$/i);if(m)return 'Serial'+m[2];return null;}
+ function tok(l){var re=/\S+/g,a=[],m;while((m=re.exec(l)))a.push({t:m[0],i:m.index});return a;}
+ function mt(t,sp){if(sp[0]!=='<'){t=t.toLowerCase();return sp.indexOf(t)===0;}
+  if(sp==='<word>')return true;if(sp==='<ip>')return ipToInt(t)!==null;if(sp==='<num>')return /^\d+$/.test(t);if(sp==='<iface>')return !!normIf(t)&&!!IFD[normIf(t)];return false;}
+ function tryM(ts,p,line){var a=[],i=0;for(var k=0;k<p.length;k++){var sp=p[k];
+   if(sp==='<rest>'){if(i>=ts.length)return {ok:false,d:i,inc:true};a.push(line.slice(ts[i].i));return {ok:true,d:ts.length,a:a};}
+   if(i>=ts.length)return {ok:false,d:i,inc:true};if(!mt(ts[i].t,sp))return {ok:false,d:i};if(sp[0]==='<')a.push(sp==='<iface>'?normIf(ts[i].t):ts[i].t);i++;}
+  if(i<ts.length)return {ok:false,d:i};return {ok:true,d:i,a:a};}
+ var T={user:[],priv:[],config:[],if:[],line:[]};
+ function add(ms,p,h,f,cfg){ms.split(' ').forEach(function(m){T[m].push({p:p.split(' '),h:h,f:f,cfg:cfg});});}
+ function dispatch(line,m){var ts=tok(line);if(!ts.length)return true;var ms=[],best={d:-1};
+  T[m].forEach(function(c){var r=tryM(ts,c.p,line);if(r.ok)ms.push({c:c,r:r});else if(r.d>best.d||(r.d===best.d&&r.inc))best=r;});
+  if(ms.length>1){var mx=-1;ms.forEach(function(x){x.s=ts.reduce(function(a,t,i){var sp=x.c.p[i];return a+((sp&&sp[0]!=='<'&&sp===t.t.toLowerCase())?1:0);},0);if(x.s>mx)mx=x.s;});var top=ms.filter(function(x){return x.s===mx;});if(top.length===1)ms=top;}
+  if(ms.length>1){print('% Ambiguous command:  "'+line.trim()+'"','err');return true;}
+  if(ms.length===1){if(ms[0].c.cfg)dirty=true;ms[0].c.f(ms[0].r.a,line);return true;}
+  return best;}
+ function err(line,best){if(best.inc){print('% Incomplete command.','err');return;}var ts=tok(line);
+  if((mode==='user'||mode==='priv')&&best.d===0&&ts.length===1){if(R.lookup){print('Translating "'+ts[0].t+'"...domain server (255.255.255.255)');print('% Unknown command or computer name, or unable to find computer address','err');}else print('% Unknown command or computer name, or unable to find computer address','err');return;}
+  var pos=ts[best.d]?ts[best.d].i:line.length;print(' '.repeat(prompt().length+1+pos)+'^','err');print("% Invalid input detected at '^' marker.",'err');}
+ function run(line){
+  if(/\?\s*$/.test(line)){help(line.replace(/\?\s*$/,''));inp.value=line.replace(/\?\s*$/,'');return;}
+  line=line.replace(/\b([gs][a-z]*)\s+(\d+\/\d+\/\d+)/gi,'$1$2');
+  var r=dispatch(line,mode);if(r===true)return;
+  if(mode==='if'||mode==='line'){var sv=mode,sc=cur;mode='config';var r2=dispatch(line,'config');if(r2===true)return;mode=sv;cur=sc;if(r2.d>r.d)r=r2;}
+  err(line,r);}
+ var PH={'<ip>':'A.B.C.D','<word>':'WORD','<num>':'<0-65535>','<iface>':'GigabitEthernet | Serial','<rest>':'LINE'};
+ function help(l){var ts=tok(l),idx=ts.length,partial=l.length&&!/\s$/.test(l);if(partial)idx--;var seen={},rows=[];
+  var mods=[mode];if(mode==='if'||mode==='line')mods.push('config');
+  if(idx===0){mods.forEach(function(m){T[m].forEach(function(c){if(partial&&c.p[0].indexOf(ts[0].t.toLowerCase())!==0)return;var s=c.p.join(' ');if(seen[s])return;seen[s]=1;rows.push('  '+s.padEnd(46)+c.h);});});}
+  else mods.forEach(function(m){T[m].forEach(function(c){if(c.p.length<=idx)return;for(var k=0;k<idx;k++){if(c.p[k]==='<rest>')return;if(!mt(ts[k].t,c.p[k]))return;}
+   var sp=c.p[idx];if(partial&&(sp[0]==='<'||sp.indexOf(ts[idx].t.toLowerCase())!==0))return;if(seen[sp])return;seen[sp]=1;
+   rows.push('  '+(PH[sp]||sp));});});
+  if(rows.length)rows.forEach(function(x){print(x);});else if(!partial&&ts.length)print('  <cr>');else print('% Unrecognized command','err');}
+ function complete(){var v=inp.value,ts=tok(v);if(!ts.length||/\s$/.test(v))return;var idx=ts.length-1,last=ts[idx].t.toLowerCase(),c={};
+  var mods=[mode];if(mode==='if'||mode==='line')mods.push('config');
+  mods.forEach(function(m){T[m].forEach(function(x){if(x.p.length<=idx)return;for(var k=0;k<idx;k++){if(x.p[k]==='<rest>')return;if(!mt(ts[k].t,x.p[k]))return;}var sp=x.p[idx];if(sp[0]!=='<'&&sp.indexOf(last)===0)c[sp]=1;});});
+  var ks=Object.keys(c);if(ks.length===1)inp.value=v.slice(0,ts[idx].i)+ks[0]+' ';}
+ /* --- salidas --- */
+ function sib(){flags.sib=true;print('Interface              IP-Address      OK? Method Status                Protocol');
+  Object.keys(R.ifs).forEach(function(k){var f=R.ifs[k],st=f.shut?'administratively down':(IFD[k].cable?'up':'down'),pr=(!f.shut&&IFD[k].cable)?'up':'down';
+   print(k.padEnd(23)+(f.ip||'unassigned').padEnd(16)+'YES '+(f.ip?'manual':'unset ').padEnd(7)+st.padEnd(22)+pr);});}
+ function sib6(){Object.keys(R.ifs).forEach(function(k){var f=R.ifs[k],st=f.shut?'[administratively down/down]':(IFD[k].cable?'[up/up]':'[down/down]');print(k.padEnd(23)+st);
+   if(f.v6.length||f.ll){print('    '+(f.ll||IFD[k].ll));f.v6.forEach(function(a){print('    '+a.split('/')[0]);});}else print('    unassigned');});}
+ function cRoutes(){var o=[];Object.keys(R.ifs).forEach(function(k){var f=R.ifs[k];if(f.ip&&ifUp(k)){var p=prefixOf(ipToInt(f.mask)),ni=netInfo(ipToInt(f.ip),p);o.push({net:ni.net,p:p,k:k,ip:f.ip});}});return o;}
+ function showRoute(){print('Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP');print('       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area');print('       * - candidate default, U - per-user static route');print('');
+  var cr=cRoutes(),st=R.routes.filter(function(r){var nh=ipToInt(r.nh);return r.ifc?ifUp(r.ifc):cr.some(function(c){return ((nh&maskOf(c.p))>>>0)===c.net;});});
+  var df=st.filter(function(r){return r.p===0;})[0];print(df?'Gateway of last resort is '+(df.nh||df.ifc)+' to network 0.0.0.0':'Gateway of last resort is not set');print('');
+  if(df)print('S*    0.0.0.0/0 [1/0] '+(df.nh?'via '+df.nh:'is directly connected, '+df.ifc));
+  st.filter(function(r){return r.p>0;}).forEach(function(r){print('S     '+r.net+'/'+r.p+' [1/0] '+(r.nh?'via '+r.nh:'is directly connected, '+r.ifc));});
+  cr.forEach(function(c){print('C     '+intToIp(c.net)+'/'+c.p+' is directly connected, '+c.k);print('L     '+c.ip+'/32 is directly connected, '+c.k);});}
+ function runConf(c,lbl){c=c||R;var L=[],P=function(x){L.push(x);};
+  P('!');P('version 16.9');P(c.enc?'service password-encryption':'no service password-encryption');P('!');P('hostname '+c.hostname);P('!');
+  if(c.minlen)P('security passwords min-length '+c.minlen);
+  if(c.secret)P('enable secret 5 '+md5f(c.secret));if(c.epass)P('enable password '+pw(c.epass,c));P('!');
+  if(!c.lookup)P('no ip domain-lookup');if(c.domain)P('ip domain-name '+c.domain);if(c.v6r)P('ipv6 unicast-routing');P('!');
+  Object.keys(c.users).forEach(function(u){var x=c.users[u];P('username '+u+(x.s?' secret 5 '+md5f(x.p):' password '+pw(x.p,c)));});
+  if(c.sshv2)P('ip ssh version 2');P('!');
+  Object.keys(c.ifs).forEach(function(k){var f=c.ifs[k];P('interface '+k);if(f.desc)P(' description '+f.desc);P(f.ip?' ip address '+f.ip+' '+f.mask:' no ip address');
+   if(f.ll)P(' ipv6 address '+f.ll+' link-local');f.v6.forEach(function(a){P(' ipv6 address '+a);});if(f.clock)P(' clock rate '+f.clock);if(k.indexOf('Gig')===0){P(' duplex auto');P(' speed auto');}if(f.shut)P(' shutdown');P('!');});
+  c.routes.forEach(function(r){P('ip route '+r.net+' '+intToIp(maskOf(r.p))+' '+(r.nh||r.ifc));});if(c.routes.length)P('!');
+  if(c.banner)P('banner motd ^C'+c.banner+'^C');P('!');
+  P('line con 0');if(c.con.tmo)P(' exec-timeout '+c.con.tmo);if(c.con.pass)P(' password '+pw(c.con.pass,c));if(c.con.sync)P(' logging synchronous');if(c.con.local)P(' login local');else if(c.con.login)P(' login');P('!');
+  P('line aux 0');P('!');P('line vty 0 4');if(c.vty.tmo)P(' exec-timeout '+c.vty.tmo);if(c.vty.pass)P(' password '+pw(c.vty.pass,c));if(c.vty.local)P(' login local');else if(c.vty.login)P(' login');if(c.vty.tin)P(' transport input '+c.vty.tin);P('!');P('end');
+  var body=L.join('\n');print('Building configuration...');print('');print((lbl||'Current configuration')+' : '+body.length+' bytes');print(body);}
+ function showVer(){var mn=Math.floor((Date.now()-t0)/60000);
+  ['Cisco IOS XE Software, Version 16.09.04','Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)','Technical Support: http://www.cisco.com/techsupport','','ROM: IOS-XE ROMMON','',R.hostname+' uptime is 0 hours, '+mn+' minutes','System returned to ROM by power-on','System image file is "bootflash:isr4300-universalk9.16.09.04.SPA.bin"','','cisco ISR4321/K9 (1RU) processor with 1647778K/6147K bytes of memory.','2 Gigabit Ethernet interfaces','1 Serial interface','32768K bytes of non-volatile configuration memory.','4194304K bytes of physical memory.','3223551K bytes of flash memory at bootflash:.','','Configuration register is 0x2102'].forEach(function(x){print(x);});}
+ function ping(a){var ip=a[0];print('Type escape sequence to abort.');print('Sending 5, 100-byte ICMP Echos to '+ip+', timeout is 2 seconds:');var res='.....';
+  var own=Object.keys(R.ifs).some(function(k){return R.ifs[k].ip===ip&&ifUp(k);});
+  if(own)res='!!!!!';else{var k=Object.keys(R.ifs).filter(function(k){var f=R.ifs[k];return f.ip&&ifUp(k)&&((ipToInt(f.ip)&ipToInt(f.mask))>>>0)===((ipToInt(ip)&ipToInt(f.mask))>>>0);})[0];
+   if(k&&HOSTS[ip]){if(arp[ip])res='!!!!!';else{res='.!!!!';arp[ip]={mac:HOSTS[ip],k:k};}}}
+  var n=res.split('!').length-1;print(res);print('Success rate is '+(n*20)+' percent ('+n+'/5)'+(n?', round-trip min/avg/max = 1/1/2 ms':''));
+  if(n&&ip==='192.168.10.10')flags.ping=true;}
+ function showArp(){print('Protocol  Address          Age (min)  Hardware Addr   Type   Interface');
+  Object.keys(R.ifs).forEach(function(k){var f=R.ifs[k];if(f.ip&&ifUp(k)&&IFD[k].mac)print('Internet  '+f.ip.padEnd(17)+'-'.padStart(9)+'   '+IFD[k].mac+'  ARPA   '+k);});
+  Object.keys(arp).forEach(function(ip){print('Internet  '+ip.padEnd(17)+'0'.padStart(9)+'   '+arp[ip].mac+'  ARPA   '+arp[ip].k);});}
+ function save(){SU=clone(R);dirty=false;print('Building configuration...');print('[OK]');}
+ function session(){print('');if(R.banner)print(R.banner,'sys');
+  if(R.con.local&&R.con.login){print('User Access Verification');loginLocal(0);return;}
+  if(R.con.login){if(!R.con.pass){print('Password required, but none set','err');return;}print('User Access Verification');var tr=0;
+   pend={p:'Password: ',mask:true,cb:function(v){if(v===R.con.pass)return false;tr++;if(tr>=3){print('% Bad passwords','err');print('(Simulador: acceso concedido para que puedas continuar)','sys');return false;}return true;}};}}
+ function loginLocal(tries){pend={p:'Username: ',cb:function(u){pend={p:'Password: ',mask:true,cb:function(pv){if(R.users[u]&&R.users[u].p===pv)return false;tries++;print('% Login invalid','err');if(tries>=3){print('(Simulador: acceso concedido para que puedas continuar)','sys');return false;}print('');loginLocal(tries);return false;}};return false;}};}
+ function boot(){['','System Bootstrap, Version 16.9(4r), RELEASE SOFTWARE','Copyright (c) 1994-2019 by cisco Systems, Inc.','','Current image running: Boot ROM0','Last reset cause: LocalSoft','ISR4321/K9 platform with 4194304 Kbytes of main memory','','boot: image: bootflash:isr4300-universalk9.16.09.04.SPA.bin','Uncompressing image... ########################################## [OK]',''].forEach(function(x){print(x,'sys');});
+  t0=Date.now();arp={};mode='user';cur=null;dirty=false;
+  if(SU){R=clone(SU);print('Configuración de inicio cargada desde NVRAM.','sys');session();}
+  else{R=fresh();print('         --- System Configuration Dialog ---','sys');print('');pend={p:'Would you like to enter the initial configuration dialog? [yes/no]: ',cb:function(v){if(/^y/i.test(v)){print('El simulador no incluye el modo setup. Responde "no" para configurar manualmente.','sys');return true;}print('');print('Press RETURN to get started!');return false;}};}}
+ /* --- comandos --- */
+ add('user priv','enable','Entrar a EXEC privilegiado',function(){if(mode==='priv')return;if(R.secret||R.epass){var t=0;pend={p:'Password: ',mask:true,cb:function(v){if(v===(R.secret||R.epass)){mode='priv';flags.priv=true;return false;}t++;if(t>=3){print('% Bad secrets','err');return false;}return true;}};}else{mode='priv';flags.priv=true;}});
+ add('user priv','exit','Cerrar la sesión',function(){mode='user';print('');print(R.hostname+' con0 is now available');print('');print('Press RETURN to get started.');session();});
+ add('user priv','logout','Cerrar la sesión',function(){mode='user';print(R.hostname+' con0 is now available');session();});
+ add('user priv','show version','Información del sistema',showVer);
+ add('user priv','show ip interface brief','Resumen de interfaces IPv4',sib);
+ add('user priv','show ipv6 interface brief','Resumen de interfaces IPv6',sib6);
+ add('user priv','ping <ip>','Probar conectividad',ping);
+ add('priv','disable','Regresar a EXEC de usuario',function(){mode='user';});
+ add('priv','configure terminal','Entrar a configuración global',function(){print('Enter configuration commands, one per line.  End with CNTL/Z.');mode='config';flags.conf=true;});
+ add('priv','show running-config','Configuración activa (RAM)',function(){runConf();});
+ add('priv','show startup-config','Configuración guardada (NVRAM)',function(){if(!SU)print('startup-config is not present','err');else runConf(SU,'Using');});
+ add('priv','show ip route','Tabla de enrutamiento',showRoute);
+ add('priv','show ip arp','Tabla ARP',showArp);
+ add('priv','clear arp-cache','Borrar la tabla ARP',function(){arp={};});
+ add('priv','copy running-config startup-config','Guardar la configuración',function(){pend={p:'Destination filename [startup-config]? ',cb:function(){save();return false;}};});
+ add('priv','write memory','Guardar la configuración',save);
+ add('priv','write','Guardar la configuración',save);
+ add('priv','erase startup-config','Borrar la NVRAM',function(){pend={p:'Erasing the nvram filesystem will remove all configuration files! Continue? [confirm]',cb:function(v){if(v===''||/^y/i.test(v)){SU=null;print('[OK]');print('Erase of nvram: complete');}return false;}};});
+ add('priv','reload','Reiniciar el router',function(){var go=function(){pend={p:'Proceed with reload? [confirm]',cb:function(v){if(v===''||/^y/i.test(v))boot();return false;}};};
+  if(dirty){pend={p:'System configuration has been modified. Save? [yes/no]: ',cb:function(v){if(/^y/i.test(v)){save();go();return false;}if(/^n/i.test(v)){go();return false;}return true;}};}else go();});
+ add('config if line','end','Regresar a EXEC privilegiado',function(){mode='priv';cur=null;});
+ add('config if line','do <rest>','Ejecutar un comando EXEC',function(a){var sv=mode,sc=cur;var r=dispatch(a[0],'priv');if(r!==true)err(a[0],r);mode=sv;cur=sc;});
+ add('config','exit','Regresar a EXEC privilegiado',function(){mode='priv';});
+ add('if line','exit','Regresar a configuración global',function(){mode='config';cur=null;});
+ add('config','hostname <word>','Nombre del dispositivo',function(a){if(!/^[a-zA-Z]/.test(a[0])){print('% Hostname contains one or more illegal characters.','err');return;}R.hostname=a[0];},1);
+ function minOk(p){if(R.minlen&&p.length<R.minlen){print('% Password too short - must be at least '+R.minlen+' characters. Password configuration failed','err');return false;}return true;}
+ add('config','enable secret <word>','Contraseña cifrada de EXEC privilegiado',function(a){if(minOk(a[0]))R.secret=a[0];},1);
+ add('config','enable password <word>','Contraseña de EXEC privilegiado (no recomendada)',function(a){if(a[0]===R.secret){print('The enable password you have chosen is the same as your enable secret.','err');print('This is not recommended.  Re-enter the enable password.','err');return;}if(minOk(a[0]))R.epass=a[0];},1);
+ add('config','service password-encryption','Cifrar contraseñas en texto plano',function(){R.enc=true;},1);
+ add('config','no service password-encryption','Quitar el cifrado tipo 7',function(){R.enc=false;},1);
+ add('config','security passwords min-length <num>','Longitud mínima de contraseñas',function(a){R.minlen=Math.min(+a[0],16);},1);
+ add('config','banner motd <rest>','Mensaje del día',function(a){var s=a[0].trim(),d=s[0],e=s.indexOf(d,1);R.banner=(e>0?s.slice(1,e):s.slice(1)).trim()||null;},1);
+ add('config','line console <num>','Configurar la línea de consola',function(a){if(a[0]!=='0'){print('% Invalid input detected.','err');return;}mode='line';cur='con';});
+ add('config','line vty <num> <num>','Configurar las líneas virtuales',function(a){if(+a[0]>+a[1]||+a[1]>15){print('% Invalid input detected.','err');return;}mode='line';cur='vty';});
+ add('config','interface <iface>','Configurar una interfaz',function(a){mode='if';cur=a[0];});
+ add('config','ip domain-name <word>','Nombre de dominio',function(a){R.domain=a[0];},1);
+ add('config','no ip domain-lookup','Desactivar la búsqueda DNS',function(){R.lookup=false;},1);
+ add('config','ip domain-lookup','Activar la búsqueda DNS',function(){R.lookup=true;},1);
+ function rsa(n){if(R.hostname==='Router'){print('% Please define a hostname other than Router.','err');return;}if(!R.domain){print('% Please define a domain-name first.','err');return;}
+  if(n<360||n>4096){print('% Invalid modulus. Use 360 to 4096.','err');return;}R.rsa=n;dirty=true;print('% Generating '+n+' bit RSA keys, keys will be non-exportable...');print('[OK] (elapsed time was 1 seconds)');if(n>=768)print('%SSH-5-ENABLED: SSH 1.99 has been enabled','sys');}
+ add('config','crypto key generate rsa','Generar llaves RSA',function(){if(R.hostname==='Router'||!R.domain){rsa(0);return;}print('The name for the keys will be: '+R.hostname+'.'+R.domain);print('Choose the size of the key modulus in the range of 360 to 4096 for your');print('  General Purpose Keys. Choosing a key modulus greater than 512 may take');print('  a few minutes.');print('');pend={p:'How many bits in the modulus [512]: ',cb:function(v){rsa(v.trim()===''?512:+v);return false;}};});
+ add('config','crypto key generate rsa general-keys modulus <num>','Generar llaves RSA',function(a){rsa(+a[0]);});
+ add('config','username <word> secret <word>','Usuario local (secret)',function(a){if(minOk(a[1]))R.users[a[0]]={p:a[1],s:true};},1);
+ add('config','username <word> password <word>','Usuario local (password)',function(a){if(minOk(a[1]))R.users[a[0]]={p:a[1],s:false};},1);
+ add('config','ip ssh version <num>','Versión de SSH',function(a){if(R.rsa<768){print('Please create RSA keys to enable SSH (and of atleast 768 bits for SSH v2).','err');return;}R.sshv2=a[0]==='2';},1);
+ add('config','ipv6 unicast-routing','Habilitar el enrutamiento IPv6',function(){R.v6r=true;},1);
+ function addRoute(a,isIf){var n=ipToInt(a[0]),m=ipToInt(a[1]),p=prefixOf(m);if(p<0){print('%Invalid mask','err');return;}if(((n&maskOf(p))>>>0)!==n){print('%Inconsistent address and mask','err');return;}
+  var r={net:a[0],p:p};if(isIf)r.ifc=a[2];else r.nh=a[2];R.routes=R.routes.filter(function(x){return !(x.net===r.net&&x.p===p);});R.routes.push(r);}
+ add('config','ip route <ip> <ip> <ip>','Ruta estática',function(a){addRoute(a,false);},1);
+ add('config','ip route <ip> <ip> <iface>','Ruta estática por interfaz',function(a){addRoute(a,true);},1);
+ add('config','no ip route <ip> <ip> <ip>','Eliminar una ruta estática',function(a){R.routes=R.routes.filter(function(x){return !(x.net===a[0]&&x.nh===a[2]);});},1);
+ function L(){return R[cur];}
+ add('line','password <word>','Contraseña de la línea',function(a){if(minOk(a[0]))L().pass=a[0];},1);
+ add('line','login','Pedir contraseña al conectarse',function(){L().login=true;L().local=false;},1);
+ add('line','login local','Usar la base de usuarios local',function(){L().login=true;L().local=true;},1);
+ add('line','no login','No pedir contraseña',function(){L().login=false;L().local=false;},1);
+ add('line','transport input <word>','Protocolos de acceso remoto',function(a){var v=a[0].toLowerCase();if(['ssh','telnet','all','none'].indexOf(v)<0){print("% Invalid input detected at '^' marker.",'err');return;}if(cur!=='vty'){print('% Solo aplica a las líneas VTY en este simulador.','err');return;}L().tin=v;},1);
+ add('line','transport input <word> <word>','Protocolos de acceso remoto',function(a){if(cur==='vty')L().tin=a.join(' ').toLowerCase();},1);
+ add('line','exec-timeout <num> <num>','Tiempo de inactividad',function(a){L().tmo=a[0]+' '+a[1];},1);
+ add('line','logging synchronous','Evitar que los mensajes interrumpan lo que escribes',function(){L().sync=true;},1);
+ function F(){return R.ifs[cur];}
+ add('if','ip address <ip> <ip>','Asignar dirección IPv4',function(a){var ip=ipToInt(a[0]),m=ipToInt(a[1]),p=prefixOf(m);
+  if(p<0||p===0){print('% Inconsistent address and mask','err');return;}var ni=netInfo(ip,p);
+  if(p<31&&(ip===ni.net||ip===ni.bc)){print('Bad mask /'+p+' for address '+a[0],'err');return;}
+  var ov=Object.keys(R.ifs).filter(function(k){var f=R.ifs[k];if(k===cur||!f.ip)return false;var pm=Math.min(p,prefixOf(ipToInt(f.mask)));return ((ipToInt(f.ip)&maskOf(pm))>>>0)===((ip&maskOf(pm))>>>0);})[0];
+  if(ov){print('% '+intToIp(ni.net)+' overlaps with '+ov,'err');return;}F().ip=a[0];F().mask=a[1];},1);
+ add('if','no ip address','Quitar la dirección IPv4',function(){F().ip=null;F().mask=null;},1);
+ add('if','description <rest>','Descripción de la interfaz',function(a){F().desc=a[0].trim();},1);
+ add('if','shutdown','Desactivar la interfaz',function(){if(!F().shut){F().shut=true;print('%LINK-5-CHANGED: Interface '+cur+', changed state to administratively down','sys');if(IFD[cur].cable)print('%LINEPROTO-5-UPDOWN: Line protocol on Interface '+cur+', changed state to down','sys');}},1);
+ add('if','no shutdown','Activar la interfaz',function(){if(F().shut){F().shut=false;if(IFD[cur].cable){print('%LINK-5-CHANGED: Interface '+cur+', changed state to up','sys');print('%LINEPROTO-5-UPDOWN: Line protocol on Interface '+cur+', changed state to up','sys');}else print('%LINK-5-CHANGED: Interface '+cur+', changed state to down','sys');}},1);
+ function v6add(a,ll){if(ll){var x=expand6(a[0]);if(!x||(parseInt(x[0],16)&0xffc0)!==0xfe80){print('% Invalid link-local address','err');return;}F().ll=compress6(x).toUpperCase();return;}
+  var pr=a[0].split('/');var y=expand6(pr[0]);if(pr.length!==2||!y||!/^\d+$/.test(pr[1])||+pr[1]>128){print('% Invalid IPv6 address. Formato: X:X:X:X::X/<0-128>','err');return;}
+  var s=compress6(y).toUpperCase()+'/'+pr[1];if(F().v6.indexOf(s)<0)F().v6.push(s);}
+ add('if','ipv6 address <word>','Asignar dirección IPv6 (X:X::X/n)',function(a){v6add(a,false);},1);
+ add('if','ipv6 address <word> link-local','Asignar dirección de enlace local',function(a){v6add(a,true);},1);
+ add('if','clock rate <num>','Velocidad de reloj (DCE serial)',function(a){if(cur.indexOf('Serial')!==0){print("% Invalid input detected at '^' marker.",'err');return;}F().clock=a[0];},1);
+ /* --- tareas --- */
+ var G0='GigabitEthernet0/0/0',G1='GigabitEthernet0/0/1';
+ var TK=[
+  ['Entra al modo EXEC privilegiado.',function(){return flags.priv;}],
+  ['Entra al modo de configuración global.',function(){return flags.conf;}],
+  ['Asigna el nombre <b>R1</b>.',function(){return R.hostname==='R1';}],
+  ['Contraseña cifrada de EXEC privilegiado: <b>class</b>.',function(){return R.secret==='class';}],
+  ['Consola: contraseña <b>cisco</b> y <code>login</code>.',function(){return R.con.pass==='cisco'&&R.con.login;}],
+  ['VTY 0 4: contraseña <b>cisco</b> y <code>login</code>.',function(){return R.vty.pass==='cisco'&&R.vty.login;}],
+  ['Cifra las contraseñas en texto plano.',function(){return R.enc;}],
+  ['Configura un banner MOTD.',function(){return !!R.banner;}],
+  ['G0/0/0: descripción, 192.168.10.1/24 y activa.',function(){var f=R.ifs[G0];return f.ip==='192.168.10.1'&&f.mask==='255.255.255.0'&&!f.shut&&!!f.desc;}],
+  ['G0/0/0: IPv6 2001:db8:acad:10::1/64.',function(){return R.ifs[G0].v6.indexOf('2001:DB8:ACAD:10::1/64')>=0;}],
+  ['G0/0/1: 192.168.20.1/24 y activa.',function(){var f=R.ifs[G1];return f.ip==='192.168.20.1'&&f.mask==='255.255.255.0'&&!f.shut;}],
+  ['Guarda la configuración en NVRAM.',function(){return !!SU&&SU.hostname==='R1'&&SU.ifs[G0].ip==='192.168.10.1'&&SU.ifs[G1].ip==='192.168.20.1'&&!dirty;}],
+  ['Verifica con <code>show ip interface brief</code>.',function(){return flags.sib;}],
+  ['Haz ping exitoso a PC-A (192.168.10.10).',function(){return flags.ping;}]];
+ var BK=[
+  ['<code>ipv6 unicast-routing</code>',function(){return R.v6r;}],
+  ['Dominio <code>escuela.local</code> y usuario local con <code>secret</code>',function(){return !!R.domain&&Object.keys(R.users).some(function(u){return R.users[u].s;});}],
+  ['Llaves RSA de 1024 bits o más y <code>ip ssh version 2</code>',function(){return R.rsa>=1024&&R.sshv2;}],
+  ['VTY: <code>login local</code> y <code>transport input ssh</code>',function(){return R.vty.local&&R.vty.tin==='ssh';}]];
+ function tasks(){var h='',n=0;TK.forEach(function(t){var d=t[1]();if(d)n++;h+='<li class="'+(d?'done':'')+'">'+t[0]+'</li>';});$('#cli-tasks').innerHTML=h+'<li class="cnt" style="padding-left:8px;font-weight:600">'+n+' / '+TK.length+' completadas'+(n===TK.length?' 🎉':'')+'</li>';
+  $('#cli-bonus').innerHTML=BK.map(function(t){return '<li class="'+(t[1]()?'done':'')+'">'+t[0]+'</li>';}).join('');}
+ function enter(){var v=inp.value;inp.value='';
+  if(pend){var p=pend;print(p.p+(p.mask?'':v));var k=p.cb(v);if(k!==true&&pend===p)pend=null;setP();tasks();return;}
+  print(prompt()+' '+v);if(v.trim()){hist.push(v);hp=hist.length;}
+  try{run(v);}catch(e){print('% Error interno del simulador: '+e.message,'err');}setP();tasks();}
+ inp.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();enter();}
+  else if(e.key==='Tab'){e.preventDefault();if(!pend)complete();}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(hp>0){hp--;inp.value=hist[hp];}}
+  else if(e.key==='ArrowDown'){e.preventDefault();if(hp<hist.length-1){hp++;inp.value=hist[hp];}else{hp=hist.length;inp.value='';}}
+  else if((e.key==='z'||e.key==='Z')&&e.ctrlKey){e.preventDefault();if(!pend&&mode!=='user'&&mode!=='priv'){print(prompt()+' ^Z');mode='priv';cur=null;setP();}}
+  else if(e.key==='?'&&!pend){e.preventDefault();var v=inp.value;print(prompt()+' '+v+'?');help(v);setP();}});
+ $('#term').addEventListener('click',function(){if(!window.getSelection().toString())inp.focus({preventScroll:true});});
+ function reset(){out.innerHTML='';R=fresh();SU=null;mode='user';cur=null;pend=null;arp={};flags={};dirty=false;t0=Date.now();
+  print('Simulador de IOS – Router ISR4321 (sin configuración)','sys');print('Escribe ? para ver los comandos disponibles.','sys');print('');print('Press RETURN to get started!');setP();tasks();}
+ $('#cli-reset').addEventListener('click',reset);reset();
+ return {run:run,state:function(){return R;}};
+})();
+
+/* ================= TEMA 5 ================= */
+/* binario */
+(function(){var c=$('#bin-bits'),bits=[0,0,0,0,0,0,0,0];
+ for(var i=0;i<8;i++){var d=document.createElement('div');d.className='bit';d.setAttribute('data-i',i);d.innerHTML='<div class="bv">0</div><div class="bp">'+Math.pow(2,7-i)+'</div>';c.appendChild(d);
+  d.addEventListener('click',function(){var k=+this.getAttribute('data-i');bits[k]^=1;sync();});}
+ function val(){return bits.reduce(function(a,b,i){return a+b*Math.pow(2,7-i);},0);}
+ function sync(fromDec){$$('.bit',c).forEach(function(d,i){d.classList.toggle('on',!!bits[i]);d.querySelector('.bv').textContent=bits[i];});var v=val();if(!fromDec)$('#bin-dec').value=v;
+  var parts=[];bits.forEach(function(b,i){if(b)parts.push(Math.pow(2,7-i));});$('#bin-txt').innerHTML=bits.join('')+' = '+(parts.length?parts.join(' + '):'0')+' = <b>'+v+'</b>';}
+ $('#bin-dec').addEventListener('input',function(){var v=Math.max(0,Math.min(255,parseInt(this.value,10)||0));bits=toBin(v,8).split('').map(Number);sync(true);});
+ var q=null;$('#bin-reto').addEventListener('click',function(){q=pick([rnd(1,255),pick([128,192,224,240,248,252,254,255]),rnd(1,255)]);$('#bin-q').innerHTML='¿Cuánto es <b>'+q+'</b> en binario?';$('#bin-ans').style.display='';$('#bin-chk').style.display='';$('#bin-ans').value='';$('#bin-res').innerHTML='';$('#bin-ans').focus();});
+ $('#bin-chk').addEventListener('click',function(){var a=$('#bin-ans').value.replace(/\s/g,'');$('#bin-res').innerHTML=(/^[01]{1,8}$/.test(a)&&parseInt(a,2)===q)?'<span class="ok">✔ Correcto: '+toBin(q,8)+'</span>':'<span class="bad">✘ La respuesta es '+toBin(q,8)+'</span>';});
+ sync();})();
+
+function binCol(n,p){var b=toBin(n),h='';for(var i=0;i<32;i++){if(i&&i%8===0)h+='.';h+='<span class="'+(i<p?'bn':'bh')+'">'+b[i]+'</span>';}return h;}
+function calc(){var c=parseCidr($('#calc-in').value),o=$('#calc-out');if(!c){o.innerHTML='<p class="bad">Formato no válido. Ejemplos: <code>192.168.10.75/26</code> o <code>10.1.5.9 255.255.240.0</code></p>';return;}
+ var n=netInfo(c.ip,c.p),oct=c.p===32?4:Math.ceil(c.p/8)||1,inc=Math.pow(2,(8-(c.p%8||8)));
+ o.innerHTML='<div class="tw"><table class="t">'+
+  '<tr><td>Dirección</td><td><b>'+intToIp(c.ip)+'</b> /'+c.p+'</td><td class="binv">'+binCol(c.ip,c.p)+'</td></tr>'+
+  '<tr><td>Máscara</td><td><b>'+intToIp(n.mask)+'</b></td><td class="binv">'+binCol(n.mask,c.p)+'</td></tr>'+
+  '<tr><td>Wildcard</td><td>'+intToIp(n.wild)+'</td><td></td></tr>'+
+  '<tr><td>Dirección de red</td><td><b>'+intToIp(n.net)+'</b></td><td class="binv">'+binCol(n.net,c.p)+'</td></tr>'+
+  '<tr><td>Primer host</td><td><b>'+intToIp(n.first)+'</b></td><td></td></tr>'+
+  '<tr><td>Último host</td><td><b>'+intToIp(n.last)+'</b></td><td></td></tr>'+
+  '<tr><td>Broadcast</td><td><b>'+intToIp(n.bc)+'</b></td><td class="binv">'+binCol(n.bc,c.p)+'</td></tr>'+
+  '<tr><td>Hosts utilizables</td><td><b>'+fmtN(n.hosts)+'</b></td><td>2<sup>'+(32-c.p)+'</sup>'+(c.p<31?' − 2':'')+'</td></tr>'+
+  '<tr><td>Incremento</td><td>'+(c.p===0?'—':inc+' en el octeto '+oct)+'</td><td></td></tr>'+
+  '<tr><td>Tipo / clase</td><td colspan="2">'+ipKind(c.ip)+' · Clase '+ipClass(c.ip)+'</td></tr></table></div>'+
+  '<p style="font-size:.85rem"><span class="binv"><span class="bn">■ bits de red</span> &nbsp; <span class="bh">■ bits de host</span></span></p>';}
+$('#calc-btn').addEventListener('click',calc);$('#calc-in').addEventListener('keydown',function(e){if(e.key==='Enter')calc();});calc();
+
+$('#div-btn').addEventListener('click',function(){var c=parseCidr($('#div-net').value),o=$('#div-out'),n=parseInt($('#div-n').value,10),md=$('#div-mode').value;
+ if(!c||!(n>=1)){o.innerHTML='<p class="bad">Revisa la red (ej. 192.168.1.0/24) y el número.</p>';return;}
+ var base=netInfo(c.ip,c.p),np,bits;
+ if(md==='s'){bits=0;while(Math.pow(2,bits)<n)bits++;np=c.p+bits;}else{var hb=2;while(Math.pow(2,hb)-2<n)hb++;np=32-hb;bits=np-c.p;}
+ if(np>30||bits<0){o.innerHTML='<p class="bad">No es posible: '+(bits<0?'la red no tiene suficientes hosts.':'el prefijo resultante (/'+np+') sería mayor que /30.')+'</p>';return;}
+ var cnt=Math.pow(2,bits),size=Math.pow(2,32-np),h='<p>'+(base.net!==c.ip?'<span class="al">Nota: se usó la dirección de red '+intToIp(base.net)+'/'+c.p+'.</span><br>':'')+
+ 'Bits prestados: <b>'+bits+'</b> → subredes: 2<sup>'+bits+'</sup> = <b>'+fmtN(cnt)+'</b> · Nuevo prefijo: <b>/'+np+'</b> ('+intToIp(maskOf(np))+') · Hosts por subred: 2<sup>'+(32-np)+'</sup> − 2 = <b>'+fmtN(size-2)+'</b> · Tamaño de bloque: <b>'+fmtN(size)+'</b> direcciones</p>';
+ h+='<div class="tw"><table class="t"><tr><th>#</th><th>Red</th><th>Primer host</th><th>Último host</th><th>Broadcast</th></tr>';
+ var lim=Math.min(cnt,64);for(var i=0;i<lim;i++){var s=(base.net+i*size)>>>0,ni=netInfo(s,np);h+='<tr><td>'+i+'</td><td>'+intToIp(s)+'/'+np+'</td><td>'+intToIp(ni.first)+'</td><td>'+intToIp(ni.last)+'</td><td>'+intToIp(ni.bc)+'</td></tr>';}
+ if(cnt>lim){var ls=(base.net+(cnt-1)*size)>>>0,ln=netInfo(ls,np);h+='<tr><td colspan="5" style="text-align:center">… '+fmtN(cnt-lim-1)+' subredes más …</td></tr><tr><td>'+(cnt-1)+'</td><td>'+intToIp(ls)+'/'+np+'</td><td>'+intToIp(ln.first)+'</td><td>'+intToIp(ln.last)+'</td><td>'+intToIp(ln.bc)+'</td></tr>';}
+ o.innerHTML=h+'</table></div>';});
+$('#div-btn').click();
+
+/* VLSM */
+function vRow(nm,hs){var d=document.createElement('div');d.className='row';d.innerHTML='<input type="text" class="vn" value="'+esc(nm||'')+'" placeholder="Nombre de la subred" size="24"><input type="number" class="vh" min="1" value="'+(hs||'')+'" placeholder="Hosts" style="width:100px"><button class="btn sec" title="Quitar">✕</button>';
+ d.querySelector('button').addEventListener('click',function(){d.remove();});$('#vlsm-rows').appendChild(d);}
+function vLoad(net,list){$('#vlsm-net').value=net;$('#vlsm-rows').innerHTML='';list.forEach(function(x){vRow(x[0],x[1]);});}
+vLoad('192.168.20.0/24',[['Ventas',60],['Administración',28],['Dirección',12],['Enlace R1-R2',2]]);
+$('#vlsm-add').addEventListener('click',function(){vRow('',null);});
+$('#vlsm-ej').addEventListener('click',function(){vLoad('192.168.50.0/24',[['Laboratorio 1',50],['Laboratorio 2',25],['Administración',12],['Biblioteca',6],['Enlace R1-R2',2]]);$('#vlsm-btn').click();});
+$('#vlsm-btn').addEventListener('click',function(){var c=parseCidr($('#vlsm-net').value),o=$('#vlsm-out');if(!c){o.innerHTML='<p class="bad">Red no válida.</p>';return;}
+ var base=netInfo(c.ip,c.p),reqs=[];$$('#vlsm-rows .row').forEach(function(r,i){var h=parseInt(r.querySelector('.vh').value,10);if(h>0)reqs.push({n:r.querySelector('.vn').value||('Subred '+(i+1)),h:h,o:i});});
+ if(!reqs.length){o.innerHTML='<p class="bad">Agrega al menos una subred con número de hosts.</p>';return;}
+ reqs.sort(function(a,b){return b.h-a.h||a.o-b.o;});var cur=base.net,end=base.net+Math.pow(2,32-c.p),rows='',err=null,used=0,need=0;
+ reqs.forEach(function(r){if(err)return;var hb=2;while(Math.pow(2,hb)-2<r.h)hb++;var p=32-hb,sz=Math.pow(2,hb);need+=r.h;
+  if(p<c.p||cur+sz>end){err='No alcanza el espacio para «'+esc(r.n)+'» ('+r.h+' hosts, requiere /'+p+'). Usa una red más grande.';return;}
+  var ni=netInfo(cur,p);rows+='<tr><td><b>'+esc(r.n)+'</b></td><td>'+r.h+'</td><td>'+ni.hosts+'</td><td>'+intToIp(cur)+'</td><td>/'+p+'</td><td>'+intToIp(maskOf(p))+'</td><td>'+intToIp(ni.first)+'</td><td>'+intToIp(ni.last)+'</td><td>'+intToIp(ni.bc)+'</td></tr>';cur+=sz;used+=sz;});
+ if(err){o.innerHTML='<p class="bad">'+err+'</p>';return;}
+ var tot=end-base.net;o.innerHTML='<p>Requisitos ordenados de mayor a menor. Se asignan de forma consecutiva desde <b>'+intToIp(base.net)+'</b>.</p><div class="tw"><table class="t"><tr><th>Subred</th><th>Hosts necesarios</th><th>Hosts disponibles</th><th>Red</th><th>Prefijo</th><th>Máscara</th><th>Primer host</th><th>Último host</th><th>Broadcast</th></tr>'+rows+'</table></div>'+
+  '<p>Direcciones asignadas: <b>'+fmtN(used)+'</b> de '+fmtN(tot)+' ('+Math.round(used*100/tot)+'%). Libres para crecimiento: <b>'+fmtN(tot-used)+'</b>, a partir de '+(cur<end?intToIp(cur):'—')+'.</p>';});
+$('#vlsm-btn').click();
+
+/* Generador */
+var PR=null;
+function prNew(){var lv=$('#pr-level').value,p=lv==='1'?rnd(25,30):lv==='2'?rnd(17,24):rnd(9,16),ip,ni;
+ do{ip=ipToInt(pick([function(){return '192.168.'+rnd(0,255)+'.'+rnd(0,255);},function(){return '10.'+rnd(0,255)+'.'+rnd(0,255)+'.'+rnd(0,255);},function(){return '172.'+rnd(16,31)+'.'+rnd(0,255)+'.'+rnd(0,255);}])());ni=netInfo(ip,p);}while(ip===ni.net||ip===ni.bc);
+ PR=ni;$('#pr-q').textContent=intToIp(ip)+'/'+p;['mask','net','first','last','bc','hosts'].forEach(function(k){var e=$('#pr-'+k);e.value='';e.classList.remove('ok','bad');});$('#pr-res').innerHTML='';$('#pr-score').innerHTML='';}
+$('#pr-new').addEventListener('click',prNew);$('#pr-level').addEventListener('change',prNew);
+$('#pr-check').addEventListener('click',function(){if(!PR)return;var n=0,ip=function(id,v){var e=$('#pr-'+id);if(mark(e,ipToInt(e.value)===v))n++;};
+ ip('mask',PR.mask);ip('net',PR.net);ip('first',PR.first);ip('last',PR.last);ip('bc',PR.bc);var eh=$('#pr-hosts');if(mark(eh,parseInt(eh.value.replace(/[,\s.]/g,''),10)===PR.hosts))n++;
+ $('#pr-score').innerHTML='<span class="'+(n===6?'ok':'bad')+'">'+n+' / 6 '+(n===6?'¡Perfecto! 🎉':'')+'</span>';});
+$('#pr-sol').addEventListener('click',function(){if(!PR)return;var inc=Math.pow(2,8-(PR.p%8||8)),oct=Math.ceil(PR.p/8);
+ $('#pr-res').innerHTML='<div class="nota"><b>Procedimiento:</b> /'+PR.p+' → máscara <b>'+intToIp(PR.mask)+'</b>. El octeto significativo es el '+oct+'.º, con incremento <b>'+inc+'</b>. Busca el múltiplo de '+inc+' menor o igual al valor del octeto '+oct+' de la IP: la red es <b>'+intToIp(PR.net)+'</b>. La siguiente red empieza en '+intToIp((PR.bc+1)>>>0)+', así que el broadcast es <b>'+intToIp(PR.bc)+'</b>. Rango utilizable: <b>'+intToIp(PR.first)+' – '+intToIp(PR.last)+'</b>. Hosts: 2<sup>'+(32-PR.p)+'</sup> − 2 = <b>'+fmtN(PR.hosts)+'</b>.</div>';});
+prNew();
+
+/* Referencia */
+(function(){var h='<table class="t"><tr><th>Prefijo</th><th>Máscara</th><th>Wildcard</th><th>Hosts utilizables</th><th>Incremento</th></tr>';
+ for(var p=8;p<=32;p++){var m=maskOf(p),oct=Math.ceil(p/8),inc=Math.pow(2,8-(p%8||8));
+  h+='<tr><td><b>/'+p+'</b></td><td><code>'+intToIp(m)+'</code></td><td><code>'+intToIp((~m)>>>0)+'</code></td><td>'+(p===32?'1 (host)':p===31?'2 (enlace punto a punto, RFC 3021)':fmtN(Math.pow(2,32-p)-2))+'</td><td>'+inc+' en el octeto '+oct+'</td></tr>';}
+ $('#ref-table').innerHTML=h+'</table>';})();
+
+window.__T={ipToInt:ipToInt,intToIp:intToIp,netInfo:netInfo,expand6:expand6,compress6:compress6,cks:cks,buildV4:buildV4,lpm:lpm,CLI:CLI};
+})();
+</script>
+</body></html>
